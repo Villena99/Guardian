@@ -66,6 +66,61 @@ nav.inferior button.activa{color:var(--oro)}
 .texto{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 .titulo-pag{font-family:var(--cond);font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase;padding:10px 0 2px}
 .vacio{color:var(--suave);font-size:14px;padding:6px 0}
+.pomo-temas{display:flex;flex-direction:column;gap:6px}
+.pomo-tema{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--borde);border-radius:6px;background:var(--panel2);text-align:left;font:inherit;color:inherit;width:100%}
+.pomo-tema.sel{border-color:var(--oro);box-shadow:inset 3px 0 0 var(--oro)}
+.pomo-tema .n{font-family:var(--cond);font-weight:700;color:var(--oro);width:26px;flex:none}
+.pomo-tema span:last-child{font-size:14px;min-width:0}
+.pomo-dur{margin-top:14px}
+.pomo-check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:var(--texto)}
+.pomo-check input{width:20px;height:20px;margin:0;padding:0;accent-color:var(--oro);flex:none}
+.pomo-reloj{position:relative;width:200px;height:200px;margin:8px auto 4px;display:grid;place-items:center}
+.pomo-reloj svg{position:absolute;inset:0;width:100%;height:100%}
+.pomo-centro{position:relative;text-align:center}
+.pomo-centro .num{font-size:52px;line-height:1}
+.pomo-botones{display:flex;gap:8px;margin-top:12px}.pomo-botones .boton{flex:1}
+.cab-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cab-t .etq{margin:0}
+.mas{width:36px;height:36px;border-radius:6px;border:1px solid var(--oro);background:none;color:var(--oro);font-size:22px;line-height:1;display:grid;place-items:center;padding:0;flex:none}
+.obj{margin-top:8px}.obj .barra{margin-top:5px}.barra.ok i{background:var(--ok)}
+.rojo-t{color:#F0A3A2}
+.vivo{font-family:var(--cond);font-weight:700;font-variant-numeric:tabular-nums;font-size:30px;line-height:1;color:var(--texto)}
+.mins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.mins button{min-height:44px;border-radius:6px;border:1px solid var(--borde2);background:var(--panel2);color:var(--plata);font-family:var(--cond);font-weight:700;font-size:16px}
+.pag{display:flex;gap:8px;align-items:center;margin-top:12px}.pag input{margin:0;width:96px;text-align:center}.pag .boton{flex:1}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.leyenda span{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--suave)}
+.leyenda i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.marca-t.pend{border-style:dashed}
+.fila.sin-borde{border:0;margin-top:0;padding-top:0}
+.bloc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nota{border-radius:6px;padding:10px;background:var(--panel);border:1px solid var(--borde);border-top:4px solid var(--c);text-align:left;font:inherit;color:inherit;min-height:110px;overflow:hidden;width:100%}
+.nota .nt{display:block;font-weight:700;font-size:14px;margin-bottom:4px;overflow-wrap:anywhere}
+.nota .txt{font-size:12px;color:var(--plata);line-height:1.35;max-height:110px;overflow:hidden;overflow-wrap:anywhere}
+.nota .txt p,.editor p{margin:0 0 3px}.nota .txt ul,.nota .txt ol{margin:0;padding-left:16px}
+.nota .pend{display:inline-block;margin-top:6px;font-size:11px;color:var(--oro)}
+ul.casilla,.nota .txt ul.casilla{list-style:none;padding-left:0}
+ul.casilla li::before{content:"☐ ";color:var(--suave)}
+ul.casilla li.hecha::before{content:"☑ ";color:var(--oro)}
+ul.casilla li.hecha{color:var(--suave);text-decoration:line-through}
+.barra-t{display:flex;gap:6px;margin:10px 0 8px}
+.barra-t button{flex:1;min-height:42px;border-radius:6px;border:1px solid var(--borde2);background:var(--panel2);color:var(--plata);font-size:16px;padding:0}
+input.tit-nota{border:0;border-bottom:1px solid var(--borde2);border-radius:0;background:none;font-weight:600;font-size:18px;padding:8px 2px;margin:0}
+.editor{min-height:240px;background:var(--panel);border:1px solid var(--borde);border-top:4px solid var(--c);border-radius:6px;padding:12px;outline:none;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.editor ul,.editor ol{padding-left:22px;margin:4px 0}.editor ul.casilla{padding-left:0}
+.colores{display:flex;gap:6px;margin:12px 0;justify-content:space-between}
+.colores button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0}
+.colores button.sel{border-color:#fff}
+.pie-nota{display:flex;gap:8px}.pie-nota .boton{flex:1}
+.portada-h{width:48px;flex:none;aspect-ratio:2/3;border-radius:2px 4px 4px 2px;overflow:hidden;background:#1B3558;display:flex;align-items:flex-end}
+.portada-h img{width:100%;height:100%;object-fit:cover;display:block}
+.portada-h span{padding:4px;font-family:var(--cond);font-weight:700;font-size:10px;line-height:1.05;color:#fffd;overflow-wrap:anywhere}
+#hoja{position:fixed;inset:0;z-index:30;background:rgba(3,8,16,.7);display:flex;align-items:flex-end}
+#hoja .caja{width:100%;background:var(--panel);border-top:1px solid var(--borde2);border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px)}
+#hoja .asa{width:40px;height:4px;border-radius:2px;background:var(--borde2);margin:0 auto 12px}
+#hoja .dias{display:flex;gap:6px;margin:6px 0 12px}
+#hoja .dias button{flex:1;min-height:40px;border-radius:6px;border:1px solid var(--borde2);background:var(--panel2);color:var(--plata);font-family:var(--cond);font-weight:700}
+#hoja .dias button.sel{border-color:var(--oro);color:var(--oro)}
 [hidden]{display:none!important}
 
 /* panel lateral */
@@ -241,6 +296,8 @@ body.con-descanso{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
   <section id="t-hoy"></section>
   <section id="t-estudio" hidden></section>
   <section id="t-fisicas" hidden></section>
+  <section id="t-habitos" hidden></section>
+  <section id="p-notas" hidden></section>
   <section id="p-diario" hidden></section>
   <section id="p-ajustes" hidden></section>
   <section id="p-libros" hidden></section>
@@ -253,6 +310,7 @@ body.con-descanso{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 <nav class="inferior" id="nav" hidden aria-label="Secciones principales">
   <button data-t="hoy" class="activa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5 20 5.500v6c0 5-3.400 8.500-8 10-4.600-1.500-8-5-8-10v-6z"/></svg><span>HOY</span></button>
   <button data-t="estudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2.500h6"/></svg><span>ESTUDIO</span></button>
+  <button data-t="habitos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21c-4.5-2.500-8-6-8-10a4 4 0 0 1 8-1.500A4 4 0 0 1 20 11c0 4-3.500 7.500-8 10z"/></svg><span>HÁBITOS</span></button>
   <button data-t="fisicas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg><span>FÍSICAS</span></button>
 </nav>
 
@@ -266,7 +324,7 @@ body.con-descanso{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
 
 <script>
 "use strict";
-const VERSION_APP = "0.36.0";
+const VERSION_APP = "0.39.0";
 const LS = {
   leer(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
   poner(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
@@ -315,6 +373,7 @@ function barra(pct, oro){ return el("div", {class: "barra" + (oro ? " oro" : "")
 function paginaTitulo(texto){ return el("h2", {class: "titulo-pag", texto}); }
 function sinDatos(que){ return tarjeta(null, el("p", {class: "vacio", texto: `Todavía no hay datos de ${que}. Actualiza Guardian en el PC (v0.36 o superior) y deja la aplicación abierta un minuto.`})); }
 const ICONOS = {
+  notas: ["M5 3h10l4 4v14H5z", "M15 3v4h4M8 11h8M8 15h8M8 19h5"],
   diario: ["M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"],
   ajustes: ["M12 15.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z", "M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.1a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.100a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.100a1.700 1.700 0 0 0 1.800.3H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.100a1.700 1.700 0 0 0-.3 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"],
   libros: ["M4 4.500A2.500 2.500 0 0 1 6.500 2H20v17H6.500A2.500 2.500 0 0 0 4 21.500z", "M4 19.500A2.500 2.500 0 0 1 6.500 17H20"],
@@ -325,7 +384,7 @@ const ICONOS = {
 };
 function icono(nombre){ return sv("svg", {viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "aria-hidden": "true"}, ICONOS[nombre].map(d => sv("path", {d}))); }
 const MENU = [
-  ["diario", "Diario", "Auditorías y entradas"], ["ajustes", "Ajustes", "Cuenta y cerrar sesión"], ["libros", "Libros leídos", "Tu biblioteca"], ["estadisticas", "Estadísticas", "Rachas, mapa y estudio"],
+  ["notas", "Bloc de notas", "Tus notas"], ["diario", "Diario", "Auditorías y entradas"], ["ajustes", "Ajustes", "Cuenta y cerrar sesión"], ["libros", "Libros leídos", "Tu biblioteca"], ["estadisticas", "Estadísticas", "Rachas, mapa y estudio"],
   ["pase", "Pase de batalla", "Nivel, rangos y recompensas"], ["calendario", "Calendario", "Eventos y cumpleaños"], ["temario", "Temario", "Temas por estudiar"]
 ];
 
@@ -398,23 +457,27 @@ function pintarHoy(){
   const j = datos.juego, n = datos.nivel;
   if (j){
     const limite = (j.limite_min || 0) * 60, usado = j.usado_hoy_s || 0;
-    const restante = j.activa ? j.restante_s : Math.max(0, Math.min(j.disponible_hoy_s || 0, limite - usado));
+    const finJ = j.activa && j.fin ? new Date(j.fin).getTime() : NaN;
+    const restante = j.activa ? (isNaN(finJ) ? j.restante_s : Math.max(0, (finJ - Date.now()) / 1000)) : Math.max(0, Math.min(j.disponible_hoy_s || 0, limite - usado));
     const frac = limite ? Math.max(0, Math.min(1, restante / limite)) : 0;
     const R = 50, C = 2 * Math.PI * R;
     const anillo = sv("svg", {width: 116, height: 116, viewBox: "0 0 116 116", role: "img", "aria-label": `Quedan ${Math.round(restante/60)} minutos`},
       sv("circle", {cx: 58, cy: 58, r: R, fill: "none", stroke: "#1B3558", "stroke-width": 8}),
       sv("circle", {cx: 58, cy: 58, r: R, fill: "none", stroke: j.activa ? "#C9A84C" : "#6F8FB8", "stroke-width": 8, "stroke-dasharray": C, "stroke-dashoffset": C * (1 - frac), transform: "rotate(-90 58 58)"}),
-      Object.assign(sv("text", {x: 58, y: 62, "text-anchor": "middle", fill: "#E4EAF3", "font-family": "Avenir Next Condensed, Arial Narrow, sans-serif", "font-weight": 700, "font-size": 32}), {textContent: String(Math.round(restante/60))}),
-      Object.assign(sv("text", {x: 58, y: 80, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 11, "letter-spacing": 2}), {textContent: j.activa ? "MIN" : "DISPON."}));
+      isNaN(finJ) ? Object.assign(sv("text", {x: 58, y: 62, "text-anchor": "middle", fill: "#E4EAF3", "font-family": "Avenir Next Condensed, Arial Narrow, sans-serif", "font-weight": 700, "font-size": 32}), {textContent: String(Math.round(restante/60))}) : null,
+      isNaN(finJ) ? Object.assign(sv("text", {x: 58, y: 80, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 11, "letter-spacing": 2}), {textContent: j.activa ? "MIN" : "DISPON."}) : null);
+    const caja = isNaN(finJ) ? anillo : el("div", {style: "position:relative;width:116px;height:116px;flex:none"}, anillo,
+      el("div", {style: "position:absolute;inset:0;display:grid;place-items:center;text-align:center"}, el("div", {}, el("div", {class: "vivo", "data-fin": String(finJ), texto: mmss(restante)}), el("div", {class: "sub", texto: "quedan"}))));
     s.append(el("div", {class: "tarjeta heroe"},
       el("span", {class: "etq", texto: j.activa ? "Tiempo de juego · en sesión" : "Tiempo de juego · sin sesión"}),
-      el("div", {class: "anillo-fila", style: "margin-top:10px"}, anillo,
+      el("div", {class: "anillo-fila", style: "margin-top:10px"}, caja,
         el("div", {style: "flex:1;min-width:0"},
+          isNaN(finJ) ? null : fila(el("span", {class: "sub", texto: "Acaba"}), el("b", {texto: hhmm(new Date(finJ))})),
           fila(el("span", {class: "sub", texto: "Usado hoy"}), el("b", {texto: `${hms(usado)} / ${hms(limite)}`})),
-          fila(el("span", {class: "sub", texto: "Saldo"}), el("span", {class: "num oro", style: "font-size:22px;line-height:1", texto: `${j.saldo} créditos`})),
           fila(el("span", {class: "sub", texto: "Bloque"}), el("b", {texto: `${j.bloque_min} min · ${j.coste_bloque} cr.`})),
           fila(el("span", {class: "sub", texto: "Tienda"}), chip(j.tienda_abierta ? "abierta" : "cerrada", j.tienda_abierta ? "ok" : "rojo"))))));
   }
+  s.append(...monedasNodos());
   if (n){
     const req = x => n.requisitos.includes(x);
     const obj = (x, nombre) => el("div", {style: "display:flex;gap:8px;align-items:center;justify-content:space-between"}, el("span", {class: "sub", texto: nombre}),
@@ -429,11 +492,19 @@ function pintarHoy(){
       el("div", {class: "marca-t"}, t.hecha ? sv("svg", {width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true"}, sv("path", {d: "M2.5 7.5 5.500 10.500 11.500 3.500", fill: "none", stroke: "#0A1424", "stroke-width": 2})) : null),
       el("div", {class: "nombre"}, el("span", {class: "tn", texto: t.nombre}), el("div", {class: "sub", texto: t.estudio ? `Estudio · ${t.minutos} min` : (t.manual ? "Manual" : "Automática") + (t.recompensa ? ` · ${t.recompensa} cr.` : "")})),
       (t.manual && !t.hecha) ? el("button", {class: "boton dorado mini", onclick: ev => tachar(t, ev.currentTarget)}, "Tachar") : null));
-    s.append(tarjeta(`Tareas de hoy · ${hechas}/${datos.tareas.length}`, filas.length ? filas : el("p", {class: "vacio", texto: "Hoy no hay tareas."})));
+    s.append(...retosNodos(), ...plazosNodos());
+    const nuevas = tareasNuevas();
+    s.append(el("div", {class: "tarjeta"}, el("div", {class: "cab-t"}, el("span", {class: "etq", texto: `Tareas de hoy · ${hechas}/${datos.tareas.length}`}),
+        el("button", {class: "mas", "aria-label": "Nueva tarea", onclick: abrirHojaTarea}, "+")),
+      filas.length || nuevas.length ? [...filas, ...nuevas] : el("p", {class: "vacio", texto: "Hoy no hay tareas."})));
   }
 }
 function pintarEstudio(){
-  const s = $("t-estudio"); s.replaceChildren(); const e = datos && datos.estudio;
+  pintarEstudioDia();
+  $("t-estudio").append(...semanaNodos());
+}
+function pintarEstudioDia(){
+  const s = $("t-estudio"); s.replaceChildren(...pomoNodos()); const e = datos && datos.estudio;
   if (!e) { s.append(tarjeta("Estudio de hoy", el("p", {class: "vacio", texto: "Sin datos de Pomodoro."}))); return; }
   if (!e.hay){ s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Estudio de hoy"}), el("div", {class: "num", style: "font-size:44px", texto: "0"}), el("p", {class: "sub", texto: "No estudiaste todavía. Este registro se guarda igualmente."}))); return; }
   s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Estudio de hoy"}),
@@ -598,11 +669,12 @@ function pintarTemario(){
   s.append(el("p", {class: "sub", style: "padding:6px 2px", texto: "Solo lectura: los temas se marcan en Guardian, en el PC."}));
 }
 
-const PINTORES = {hoy: pintarHoy, estudio: pintarEstudio, fisicas: () => { if (fis.vista === "inicio" || !fis.ses && fis.vista !== "marca") pintarFisicas(); }, diario: pintarDiario, ajustes: pintarAjustes, libros: pintarLibros, estadisticas: pintarEstadisticas, pase: pintarPase, calendario: pintarCalendario, temario: pintarTemario};
-const PESTANAS = ["hoy", "estudio", "fisicas"];
+const PINTORES = {hoy: pintarHoy, estudio: pintarEstudio, habitos: pintarHabitos, notas: pintarNotas, fisicas: () => { if (fis.vista === "inicio" || !fis.ses && fis.vista !== "marca") pintarFisicas(); }, diario: pintarDiario, ajustes: pintarAjustes, libros: pintarLibros, estadisticas: pintarEstadisticas, pase: pintarPase, calendario: pintarCalendario, temario: pintarTemario};
+const PESTANAS = ["hoy", "estudio", "habitos", "fisicas"];
 function prefijo(k){ return PESTANAS.includes(k) ? "t-" : "p-"; }
 function pintar(){
-  for (const k of Object.keys(PINTORES)) { try { PINTORES[k](); } catch(e){ const s = $(prefijo(k) + k); s.replaceChildren(tarjeta(null, el("p", {class: "vacio", texto: "No se pudo pintar esta sección."}))); } }
+  const foco = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.isContentEditable) ? document.activeElement : null;
+  for (const k of Object.keys(PINTORES)) { if (foco && $(prefijo(k) + k).contains(foco)) continue; try { PINTORES[k](); } catch(e){ const s = $(prefijo(k) + k); s.replaceChildren(tarjeta(null, el("p", {class: "vacio", texto: "No se pudo pintar esta sección."}))); } }
   pintarCabecera();
 }
 function pintarCabecera(){
@@ -723,7 +795,7 @@ async function enviarCola(){
       COLA.guardar(l);
     }
     await estadoCola();
-  } finally { enviando = false; refrescarFisicas(); }
+  } finally { enviando = false; refrescarFisicas(); if (!$("t-estudio").hidden) pintarEstudio(); if (!$("t-hoy").hidden) pintarHoy(); if (!$("p-notas").hidden && notasUI.abierta == null) pintarNotas(); if (!$("t-habitos").hidden && !(document.activeElement && $("t-habitos").contains(document.activeElement) && document.activeElement.tagName === "INPUT")) pintarHabitos(); }
 }
 async function estadoCola(){
   const l = COLA.leer(), pend = l.filter(x => x.estado === "enviada");
@@ -739,6 +811,374 @@ async function estadoCola(){
 function estadoDe(x){
   return ({local: ["pendiente de enviar", "oro"], enviada: ["enviado · esperando al PC", ""], hecha: ["anotado en el PC", "ok"],
     rechazada: ["rechazado por el PC", "rojo"], caducada: ["caducó", "rojo"], error: ["no se pudo enviar", "rojo"]})[x.estado] || [x.estado, ""];
+}
+
+/* ---------- v0.85.0: bloc de notas (el formato del PC: Markdown con **negrita**, *cursiva*, ~~tachado~~, <u>subrayado</u>, listas y casillas) ---------- */
+const COLOR_NOTA = {rojo: "#C8434A", naranja: "#D9822B", amarillo: "#B8921F", verde: "#2E8B57", azul: "#2F6DB5", morado: "#7B4BB0", rosa: "#C2477F", gris: "#5B6578"};
+const MARCA_RICA = "<!--gmd-->\n";
+const notasUI = {abierta: null, borrador: null};
+const RE_INLINE = /\\([\\`*_{}\[\]()#+\-.!~<>|])|\*\*(.+?)\*\*|__(.+?)__|~~(.+?)~~|<u>(.+?)<\/u>|(^|[^\w*])\*(?![\s*])(.+?)(?<![\s*])\*(?![\w*])/g;
+function mdLinea(l){
+  // Una línea de Markdown a nodos (sin construir HTML con texto): negrita, cursiva, tachado, subrayado y escapes.
+  const nodos = []; let ultimo = 0, m; const re = new RegExp(RE_INLINE.source, "g");
+  while ((m = re.exec(l))){
+    let inicio = m.index;
+    if (m[7] !== undefined){ inicio += m[6].length; }
+    if (inicio > ultimo) nodos.push(document.createTextNode(l.slice(ultimo, inicio)));
+    if (m[1] !== undefined) nodos.push(document.createTextNode(m[1]));
+    else if (m[2] !== undefined || m[3] !== undefined) nodos.push(el("b", {}, mdLinea(m[2] !== undefined ? m[2] : m[3])));
+    else if (m[4] !== undefined) nodos.push(el("s", {}, mdLinea(m[4])));
+    else if (m[5] !== undefined) nodos.push(el("u", {}, mdLinea(m[5])));
+    else nodos.push(el("i", {}, mdLinea(m[7])));
+    ultimo = re.lastIndex;
+  }
+  if (ultimo < l.length) nodos.push(document.createTextNode(l.slice(ultimo)));
+  return nodos;
+}
+function mdANodos(texto){
+  texto = String(texto || "");
+  const frag = document.createDocumentFragment(), linea = nodos => nodos.length ? nodos : [el("br", {})];
+  if (!texto.startsWith(MARCA_RICA)) { for (const l of texto.split("\n")) frag.append(el("p", {}, linea(l ? [document.createTextNode(l)] : []))); return frag; }
+  let lista = null;
+  const abrir = (tag, clase) => { if (!lista || lista.tagName !== tag.toUpperCase() || (lista.className || "") !== clase){ lista = el(tag, clase ? {class: clase} : {}); frag.append(lista); } return lista; };
+  for (const l of texto.slice(MARCA_RICA.length).split("\n")){
+    let m;
+    if ((m = l.match(/^\s*[-*+]\s+\[( |x|X)\]\s+(.*)$/))) abrir("ul", "casilla").append(el("li", m[1] !== " " ? {class: "hecha"} : {}, linea(mdLinea(m[2]))));
+    else if ((m = l.match(/^\s*[-*+]\s+(.*)$/))) abrir("ul", "").append(el("li", {}, linea(mdLinea(m[1]))));
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)$/))) abrir("ol", "").append(el("li", {}, linea(mdLinea(m[1]))));
+    else { lista = null; const h = l.match(/^\s{0,3}#{1,6}\s+(.*)$/); if (h) frag.append(el("p", {}, el("b", {}, mdLinea(h[1])))); else if (l.trim()) frag.append(el("p", {}, mdLinea(l))); }
+  }
+  if (!frag.childNodes.length) frag.append(el("p", {}, el("br", {})));
+  return frag;
+}
+function escMd(t){ return t.replace(/([\\*_~`<>\[\]#])/g, "\\$1"); }
+function htmlAMd(raiz){
+  const lineas = [];
+  const enLinea = nodo => {
+    let t = "";
+    for (const n of nodo.childNodes){
+      if (n.nodeType === 3) t += escMd(n.textContent.replace(/\u00a0/g, " "));
+      else if (n.nodeType === 1){
+        const tag = n.tagName, dentro = enLinea(n);
+        if (tag === "BR") t += "\n";
+        else if (!dentro.trim()) t += dentro;
+        else if (tag === "B" || tag === "STRONG" || /bold|[6-9]00/.test(n.style.fontWeight)) t += `**${dentro}**`;
+        else if (tag === "I" || tag === "EM" || n.style.fontStyle === "italic") t += `*${dentro}*`;
+        else if (tag === "S" || tag === "STRIKE" || tag === "DEL" || /line-through/.test(n.style.textDecoration)) t += `~~${dentro}~~`;
+        else if (tag === "U") t += `<u>${dentro}</u>`;
+        else t += dentro;
+      }
+    }
+    return t;
+  };
+  const bloque = nodo => {
+    for (const n of nodo.childNodes){
+      if (n.nodeType === 3){ if (n.textContent.trim()) lineas.push(escMd(n.textContent)); continue; }
+      if (n.nodeType !== 1) continue;
+      if (n.tagName === "UL" || n.tagName === "OL"){
+        let i = 1; const casilla = n.classList.contains("casilla");
+        for (const li of n.children){ if (li.tagName !== "LI") continue;
+          const txt = enLinea(li).replace(/\n+/g, " ").trim();
+          lineas.push(casilla ? `- [${li.classList.contains("hecha") ? "x" : " "}] ${txt}` : n.tagName === "OL" ? `${i++}. ${txt}` : `- ${txt}`); }
+      } else if (/^(P|DIV|H[1-6]|BLOCKQUOTE)$/.test(n.tagName)){
+        if (n.querySelector("ul,ol,p,div")) bloque(n); else lineas.push(...enLinea(n).split("\n"));
+      } else lineas.push(...enLinea({childNodes: [n]}).split("\n"));
+    }
+  };
+  bloque(raiz);
+  const md = lineas.map(l => l.replace(/\s+$/, "")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return md ? MARCA_RICA + md : "";
+}
+function notasVistas(){
+  const base = ((datos && datos.notas) || []).map(n => ({...n}));
+  for (const x of enCola("nota", vivaEnCola)){
+    const d = x.datos, n = base.find(y => y.id === d.ref || (y.u && y.u === d.ref));
+    if (d.op === "crear"){ if (!n) base.push({id: d.ref, u: d.ref, t: d.t, x: d.x, c: d.c, m: "", pend: true}); }
+    else if (d.op === "editar" && n) Object.assign(n, {t: d.t, x: d.x, c: d.c, pend: true});
+    else if (d.op === "borrar" && n) base.splice(base.indexOf(n), 1);
+  }
+  return base;
+}
+function pintarNotas(){
+  const s = $("p-notas"); s.replaceChildren();
+  const lista = notasVistas();
+  if (notasUI.abierta != null){
+    const b = notasUI.borrador && notasUI.borrador.id === notasUI.abierta ? notasUI.borrador : null;
+    const n = b || lista.find(x => x.id === notasUI.abierta || (x.u && x.u === notasUI.abierta));
+    if (n) { pintarEditorNota(s, n); return; }
+    notasUI.abierta = null;
+  }
+  s.append(el("div", {class: "cab-t", style: "margin:4px 0 12px"}, el("span", {class: "titulo-pag", style: "font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.08em", texto: "BLOC DE NOTAS"}),
+    el("button", {class: "mas", "aria-label": "Nota nueva", onclick: () => { const ref = uuid(); notasUI.borrador = {id: ref, u: ref, t: "", x: "", c: "azul", m: "", nueva: true}; notasUI.abierta = ref; pintarNotas(); }}, "+")));
+  if (!datos || !datos.notas) { s.append(sinDatos("notas")); return; }
+  if (!lista.length) { s.append(tarjeta(null, el("p", {class: "vacio", texto: "Sin notas."}))); return; }
+  s.append(el("div", {class: "bloc"}, lista.slice().reverse().map(n => {
+    const txt = el("div", {class: "txt"}, mdANodos(n.x));
+    return el("button", {class: "nota", style: `--c:${COLOR_NOTA[n.c] || COLOR_NOTA.azul}`, onclick: () => { notasUI.abierta = n.id; pintarNotas(); window.scrollTo(0, 0); }},
+      el("span", {class: "nt", texto: n.t || "Nota sin título"}), txt, n.pend ? el("span", {class: "pend", texto: "pendiente"}) : null);
+  })));
+}
+function encolarNota(op, ref, d){
+  // Varios cambios seguidos a una nota que aún no ha salido del iPhone se juntan en uno.
+  const l = COLA.leer(), previa = l.slice().reverse().find(x => x.tipo === "nota" && x.estado === "local" && x.datos.ref === ref);
+  if (previa && op !== "crear"){
+    if (op === "borrar" && previa.datos.op === "crear"){ COLA.guardar(l.filter(x => x !== previa)); return; }
+    Object.assign(previa.datos, d, {op: previa.datos.op === "crear" ? "crear" : op, cuando: Date.now()});
+    previa.resumen = `Nota · ${d.t || "sin título"}`; COLA.guardar(l); enviarCola(); return;
+  }
+  encolar("nota", {op, ref, t: d.t || "", x: d.x || "", c: d.c || "azul", cuando: Date.now()}, `Nota · ${d.t || "sin título"}`);
+}
+function pintarEditorNota(s, n){
+  const st = {c: n.c || "azul"};
+  const tit = el("input", {class: "tit-nota", value: n.t || "", placeholder: "Título", maxlength: "120", "aria-label": "Título"});
+  const ed = el("div", {class: "editor", id: "editor-nota", contenteditable: "true", style: `--c:${COLOR_NOTA[st.c]}`});
+  ed.append(mdANodos(n.x));
+  const cmd = c => { ed.focus(); document.execCommand(c, false, null); };
+  const casilla = () => {
+    ed.focus(); const sel = getSelection(); let u = sel.anchorNode;
+    while (u && u !== ed && u.nodeName !== "UL" && u.nodeName !== "OL") u = u.parentNode;
+    if (!u || u === ed) { document.execCommand("insertUnorderedList"); u = getSelection().anchorNode; while (u && u !== ed && u.nodeName !== "UL") u = u.parentNode; }
+    if (u && u.nodeName === "UL") u.classList.toggle("casilla");
+  };
+  ed.addEventListener("click", ev => { const li = ev.target.closest && ev.target.closest("ul.casilla > li"); if (li && ev.clientX - li.getBoundingClientRect().left < 24) li.classList.toggle("hecha"); });
+  const boton = (cont, etiqueta, f) => el("button", {"aria-label": etiqueta, onmousedown: ev => ev.preventDefault(), onclick: f}, cont);
+  const colores = el("div", {class: "colores"});
+  const pintarColores = () => colores.replaceChildren(...Object.entries(COLOR_NOTA).map(([k, v]) => el("button", {class: k === st.c ? "sel" : "", style: `background:${v}`, "aria-label": k,
+    onclick: () => { st.c = k; ed.style.setProperty("--c", v); pintarColores(); }})));
+  pintarColores();
+  const original = {t: n.t || "", x: n.x || "", c: n.c || "azul"};
+  const guardar = () => {
+    const d = {t: tit.value.trim(), x: htmlAMd(ed), c: st.c};
+    if (n.nueva) { if (d.t || d.x) encolarNota("crear", n.id, d); return; }           // una nota nueva vacía no se crea
+    if (d.t !== original.t || d.x !== original.x || d.c !== original.c) encolarNota("editar", n.id, d);
+  };
+  const salir = () => { guardar(); notasUI.abierta = null; notasUI.borrador = null; pintarNotas(); };
+  s.append(el("div", {class: "cab-t"}, el("button", {class: "icono-btn", "aria-label": "Volver", onclick: salir}, "‹"), el("span", {class: "sub", texto: n.m ? hace(n.m) : ""})), tit,
+    el("div", {class: "barra-t"}, boton(el("b", {}, "B"), "Negrita", () => cmd("bold")), boton(el("i", {}, "I"), "Cursiva", () => cmd("italic")), boton(el("s", {}, "S"), "Tachado", () => cmd("strikeThrough")),
+      boton("•", "Lista", () => cmd("insertUnorderedList")), boton("☐", "Casillas", casilla)),
+    ed, colores,
+    el("div", {class: "pie-nota"}, el("button", {class: "boton", style: "color:#F0A3A2;border-color:#7A3434", onclick: () => { if (!n.nueva) encolarNota("borrar", n.id, {}); notasUI.abierta = null; notasUI.borrador = null; pintarNotas(); }}, "Borrar"),
+      el("button", {class: "boton dorado", id: "b-guardar-nota", onclick: salir}, "Guardar")));
+}
+
+/* ---------- v0.83.0: monedas, retos, plazos, tareas nuevas, hábitos y semana ---------- */
+const enCola = (tipo, f) => COLA.leer().filter(x => x.tipo === tipo && (!f || f(x)));
+const vivaEnCola = x => x.estado === "local" || x.estado === "enviada";
+setInterval(() => {
+  for (const e of document.querySelectorAll("[data-fin]")){
+    const rest = (Number(e.dataset.fin) - Date.now()) / 1000;
+    e.textContent = mmss(Math.max(0, rest));
+    if (rest <= 0) { e.removeAttribute("data-fin"); }
+  }
+}, 1000);
+function monedasNodos(){
+  const m = datos && (datos.monedas || (datos.juego && {saldo: datos.juego.saldo, deuda: 0, multas_mes: (datos.plazos && datos.plazos.multas_mes) || 0, multas: []})); if (!m) return [];
+  const nodos = [tarjeta("Monedas",
+    fila(el("span", {class: "sub", texto: "Saldo"}), el("span", {class: "num " + (m.saldo < 0 ? "rojo-t" : "oro"), style: "font-size:24px;line-height:1", texto: String(m.saldo)})),
+    m.deuda ? fila(el("span", {class: "sub", texto: "Deuda"}), el("span", {class: "num rojo-t", style: "font-size:18px", texto: String(m.deuda)})) : null,
+    fila(el("span", {class: "sub", texto: `Multas de ${new Date().toLocaleDateString("es-ES", {month: "long"})}`}), el("span", {class: "num", style: "font-size:18px", texto: String(m.multas_mes)})))];
+  if (m.multas.length) nodos.push(tarjeta("Multas", m.multas.map(x => fila(el("div", {}, el("div", {texto: x.m}), el("div", {class: "sub", texto: fechaCorta(x.f)})), chip(`−${x.c}`, "rojo")))));
+  return nodos;
+}
+function retosNodos(){
+  const l = datos && datos.retos; if (!l || !l.length) return [];
+  const caja = el("div", {class: "tarjeta"});
+  l.forEach((r, i) => {
+    caja.append(el("div", {class: "cab-t", style: i ? "margin:16px 0 0" : ""}, el("span", {class: "etq", texto: r.periodo === "semana" ? "Reto semanal" : `Reto de ${r.rango}`}), chip(`quedan ${r.quedan} d`)));
+    for (const o of r.obj) caja.append(el("div", {class: "obj"}, el("div", {class: "fila", style: "border:0;margin:0;padding:0"}, el("span", {style: "font-size:14px;min-width:0", texto: o.t}), el("span", {class: "num", texto: `${o.a}/${o.m}`})),
+      el("div", {class: "barra" + (o.ok ? " ok" : " oro")}, el("i", {style: `width:${o.m ? Math.min(100, o.a / o.m * 100) : 0}%`}))));
+  });
+  return [caja];
+}
+function plazosNodos(){
+  const p = datos && datos.plazos; if (!p) return [];
+  const pedidos = new Set(enCola("plazo", vivaEnCola).map(x => x.datos.id));
+  const l = p.pendientes;
+  if (!l.length) return [];
+  return [tarjeta(`Plazos · ${l.length}`, l.map(x => fila(el("div", {style: "min-width:0"}, el("div", {texto: x.nombre}), el("div", {class: "sub" + (/venc/.test(x.quedan) ? " rojo-t" : ""), texto: x.quedan})),
+    pedidos.has(x.id) ? chip("pendiente", "oro") : el("button", {class: "boton mini", onclick: () => { encolar("plazo", {id: x.id}, `Plazo · ${x.nombre}`); pintarHoy(); }}, "Hecho"))))];
+}
+function tareasNuevas(){
+  const hoy = hoyLocal();
+  return enCola("tarea", x => vivaEnCola(x) || (x.estado === "hecha" && x.datos.d > hoy) || x.estado === "rechazada").map(x => el("div", {class: "fila tarea"},
+    el("div", {class: "marca-t pend"}), el("div", {class: "nombre"}, el("span", {class: "tn", texto: x.datos.n}), el("div", {class: "sub", texto: x.datos.d === hoy ? "Hoy" : fechaCorta(x.datos.d)})),
+    x.estado === "rechazada" ? chip("rechazada", "rojo") : chip(x.estado === "hecha" ? "en el PC" : "pendiente", x.estado === "hecha" ? "ok" : "oro")));
+}
+function abrirHojaTarea(){
+  cerrarHoja();
+  const st = {dia: "hoy"}, hoy = hoyLocal(), man = new Date(); man.setDate(man.getDate() + 1);
+  const manana = `${man.getFullYear()}-${String(man.getMonth() + 1).padStart(2, "0")}-${String(man.getDate()).padStart(2, "0")}`;
+  const nombre = el("input", {id: "t-nombre", maxlength: "80", autocomplete: "off", "aria-label": "Nueva tarea"});
+  const fecha = el("input", {type: "date", id: "t-fecha", min: hoy, value: manana, hidden: true, "aria-label": "Día"});
+  const dias = el("div", {class: "dias"});
+  const pintarDias = () => { dias.replaceChildren(...[["hoy", "Hoy"], ["manana", "Mañana"], ["otro", "Otro día"]].map(([k, t]) => el("button", {class: st.dia === k ? "sel" : "", onclick: () => { st.dia = k; fecha.hidden = k !== "otro"; pintarDias(); }}, t))); };
+  pintarDias();
+  const anadir = () => {
+    const n = nombre.value.trim(); if (!n) { nombre.focus(); return; }
+    const d = st.dia === "hoy" ? hoy : st.dia === "manana" ? manana : (fecha.value || manana);
+    encolar("tarea", {n, d}, n); cerrarHoja(); pintarHoy();
+  };
+  const caja = el("div", {class: "caja"}, el("div", {class: "asa"}), el("label", {for: "t-nombre", texto: "Nueva tarea"}), nombre,
+    el("label", {texto: "Día"}), dias, fecha, el("button", {class: "boton dorado", style: "width:100%", id: "b-anadir-tarea", onclick: anadir}, "Añadir"));
+  const h = el("div", {id: "hoja", role: "dialog", "aria-modal": "true", "aria-label": "Nueva tarea", onclick: ev => { if (ev.target.id === "hoja") cerrarHoja(); }}, caja);
+  document.body.append(h); nombre.focus();
+}
+function cerrarHoja(){ const h = $("hoja"); if (h) h.remove(); }
+function pintarHabitos(){
+  const s = $("t-habitos"); s.replaceChildren();
+  const m = datos && datos.meditacion;
+  if (m){
+    const hoy = hoyLocal();
+    const extra = enCola("meditacion", x => vivaEnCola(x) && new Date(x.datos.fin).toDateString() === new Date().toDateString()).reduce((a, x) => a + x.datos.min, 0);
+    const semana = m.semana.slice(); const di = (new Date().getDay() + 6) % 7; semana[di] += extra;
+    const max = Math.max(20, ...semana), letras = ["L", "M", "X", "J", "V", "S", "D"];
+    const g = sv("svg", {class: "graf", viewBox: "0 0 238 64", role: "img", "aria-label": "Minutos de meditación de esta semana"});
+    semana.forEach((v, i) => { const h = Math.round(v / max * 44); g.append(sv("rect", {x: i * 34 + 6, y: 48 - h, width: 22, height: Math.max(1, h), rx: 2, fill: v ? "#C9A84C" : "#1B3558"}));
+      g.append(Object.assign(sv("text", {x: i * 34 + 17, y: 62, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 10}), {textContent: letras[i]})); });
+    s.append(el("div", {class: "tarjeta heroe"}, el("div", {class: "cab-t"}, el("span", {class: "etq", texto: "Meditación"}), chip(`racha ${m.racha} d`, "oro")),
+      fila(el("span", {class: "sub", texto: "Hoy"}), el("span", {class: "num oro", style: "font-size:26px", texto: `${m.hoy + extra} min`}), "sin-borde"), g,
+      el("div", {class: "mins"}, [5, 10, 15, 20].map(n => el("button", {"aria-label": `Añadir ${n} minutos`, onclick: () => { encolar("meditacion", {min: n, fin: Date.now()}, `Meditación · ${n} min`); pintarHabitos(); }}, `+${n}`)))));
+  }
+  const l = datos && datos.libros;
+  if (l){
+    const pedidas = {}; for (const x of enCola("pagina", vivaEnCola)) pedidas[x.datos.id] = x.datos.p;
+    if (!l.leyendo.length) s.append(tarjeta("Lectura", el("p", {class: "vacio", texto: "Ningún libro empezado."})));
+    for (const b of l.leyendo){
+      const act = pedidas[b.id] != null ? pedidas[b.id] : b.act, pct = b.p ? Math.round(act / b.p * 100) : 0;
+      const inp = el("input", {type: "number", inputmode: "numeric", min: "0", max: String(b.p), value: String(act), "aria-label": `Página de ${b.t}`});
+      s.append(tarjeta("Lectura", el("div", {style: "display:flex;gap:12px;align-items:center"}, portadaEl(b, "portada-h"),
+          el("div", {style: "flex:1;min-width:0"}, el("b", {texto: b.t}), el("div", {class: "sub", texto: b.a || ""}),
+            fila(el("span", {class: "sub", texto: `pág. ${act} de ${b.p}`}), el("span", {class: "num oro", texto: pct + "%"}), "sin-borde"), barra(pct, true))),
+        el("div", {class: "pag"}, el("span", {class: "sub", texto: "Página"}), inp,
+          el("button", {class: "boton dorado", onclick: () => { const v = Math.max(0, Math.min(b.p, parseInt(inp.value, 10))); if (isNaN(v) || v === act) return; encolar("pagina", {id: b.id, p: v}, `${b.t} · pág. ${v}`); pintarHabitos(); }}, "Guardar"))));
+    }
+  }
+  if (!s.children.length) s.append(tarjeta(null, el("p", {class: "vacio", texto: "Sin datos todavía."})));
+}
+function semanaNodos(){
+  const w = datos && datos.semana; if (!w) return [];
+  const COL = ["#C9A84C", "#6F8FB8", "#4FAE7F", "#8E7CC3"], letras = ["L", "M", "X", "J", "V", "S", "D"];
+  const lunes = new Date(w.lunes + "T12:00:00"), H = 110, total = w.dias.map(d => d.reduce((a, x) => a + x, 0));
+  const max = Math.max(60, ...total);
+  const g = sv("svg", {class: "graf", viewBox: `0 0 238 ${H + 16}`, role: "img", "aria-label": "Minutos de estudio de esta semana por bloque"});
+  w.dias.forEach((d, i) => {
+    let y = H;
+    d.forEach((v, k) => { const h = v / max * H; if (h > 0){ y -= h; g.append(sv("rect", {x: i * 34 + 6, y: y + 0.6, width: 22, height: Math.max(0.5, h - 1.2), fill: COL[k]})); } });
+    if (!total[i]) g.append(sv("rect", {x: i * 34 + 6, y: H - 1, width: 22, height: 1, fill: "#1B3558"}));
+    const dia = new Date(lunes); dia.setDate(lunes.getDate() + i);
+    g.append(Object.assign(sv("text", {x: i * 34 + 17, y: H + 13, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 9}), {textContent: `${letras[i]} ${dia.getDate()}`}));
+  });
+  const tot = w.bloques.map((_, k) => w.dias.reduce((a, d) => a + d[k], 0)), todo = tot.reduce((a, x) => a + x, 0);
+  const cuadro = c => el("i", {style: `background:${c}`});
+  const nodos = [el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Esta semana"}), el("div", {class: "num oro", style: "font-size:34px;line-height:1.1", texto: hms(todo * 60)}), g,
+      el("div", {class: "leyenda"}, w.bloques.map((b, k) => el("span", {}, cuadro(COL[k]), b)))),
+    tarjeta("Por bloque", w.bloques.map((b, k) => fila(el("span", {style: "display:inline-flex;gap:8px;align-items:center"}, el("i", {style: `width:10px;height:10px;border-radius:2px;background:${COL[k]};display:inline-block`}), b), el("span", {class: "num", texto: hms(tot[k] * 60)}))))];
+  const dif = todo - w.pasada;
+  nodos.push(tarjeta("Semana pasada", fila(el("span", {class: "sub", texto: "Total"}), el("span", {class: "num", texto: hms(w.pasada * 60)})),
+    fila(el("span", {class: "sub", texto: "Diferencia"}), el("span", {class: "num " + (dif < 0 ? "rojo-t" : "oro"), texto: `${dif < 0 ? "−" : "+"}${hms(Math.abs(dif) * 60)}`}))));
+  return nodos;
+}
+
+/* ---------- Pomodoro en el móvil (v0.82.0): la sesión vive en ESTE iPhone (hora de inicio + tiempo acumulado, así el reloj
+   sigue bien aunque la app se congele) y, al terminar, va a la cola como cualquier otra petición. ---------- */
+const POMO = {leer(){ return LS.leer("g_pomo"); }, guardar(p){ if (p) LS.poner("g_pomo", p); else LS.quitar("g_pomo"); }};
+const POMO_R = 88, POMO_C = 2 * Math.PI * POMO_R, POMO_ATAJO = "Guardian Pomodoro";
+const pomoUI = {sel: null};
+let pomoT = null;
+const dos = n => String(n).padStart(2, "0");
+const hhmm = d => `${dos(d.getHours())}:${dos(d.getMinutes())}`;
+const pomoClave = o => `${o[0]}:${o[1] == null ? "" : o[1]}`;
+function pomoPasado(p, ahora){ return p.acum + (p.desde ? ahora - p.desde : 0); }
+function pomoAlarma(){ const v = LS.leer("g_pomo_alarma"); return v == null ? true : !!v; }
+function pomoAtajo(min){
+  if (!pomoAlarma() || min <= 0) return;
+  try { location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(POMO_ATAJO)}&input=text&text=${Math.ceil(min)}`; } catch(e){}
+}
+function pomoPcOcupado(){
+  const pc = datos && datos.pomo && datos.pomo.pc;
+  if (!pc || !pc.activo || !datos.creado) return false;
+  const t = new Date(datos.creado).getTime();
+  return !isNaN(t) && Date.now() - t < 5 * 60000;                     // foto de hace más de 5 min: el PC está apagado
+}
+function pomoEmpezar(){
+  const po = datos && datos.pomo, o = po && (po.temas || []).find(x => pomoClave(x) === pomoUI.sel);
+  if (!o || POMO.leer() || pomoPcOcupado()) return;
+  const ahora = Date.now();
+  POMO.guardar({tipo: o[0], tema: o[1], nombre: o[2], dur: po.dur, inicio: ahora, acum: 0, desde: ahora});
+  pintarEstudio(); pomoTic(); pomoAtajo(po.dur);
+}
+function pomoAlternar(){
+  const p = POMO.leer(); if (!p) return; const ahora = Date.now();
+  if (p.desde){ p.acum += ahora - p.desde; p.desde = null; POMO.guardar(p); }
+  else { p.desde = ahora; POMO.guardar(p); pomoAtajo((p.dur * 60000 - p.acum) / 60000); }
+  pintarEstudio();
+}
+function pomoCerrar(p, completo, ahora){
+  const total = p.dur * 60000;
+  const fin = completo ? (p.desde ? p.desde + (total - p.acum) : ahora) : ahora;
+  const seg = completo ? p.dur * 60 : Math.floor(Math.min(total, pomoPasado(p, ahora)) / 1000);
+  POMO.guardar(null);
+  if (seg >= 60) encolar("pomodoro", {tipo: p.tipo, tema: p.tema, dur: p.dur, inicio: p.inicio, fin, seg},
+    `${p.tipo === "anki" ? "Anki" : "Tema " + p.tema} · ${Math.floor(seg / 60)} min${completo ? "" : " · interrumpido"}`);
+  if (completo) { try { SND.tachar(); } catch(e){} }
+}
+function pomoFinalizar(){ const p = POMO.leer(); if (!p) return; const ahora = Date.now(); pomoCerrar(p, pomoPasado(p, ahora) >= p.dur * 60000, ahora); pintarEstudio(); }
+function pomoRevisar(){
+  const p = POMO.leer(), ahora = Date.now();
+  if (p && p.desde && pomoPasado(p, ahora) >= p.dur * 60000){ pomoCerrar(p, true, ahora); return true; }
+  return false;
+}
+function pomoTic(){
+  clearInterval(pomoT);
+  pomoT = setInterval(() => {
+    const p = POMO.leer(); if (!p){ clearInterval(pomoT); return; }
+    if (pomoRevisar()){ clearInterval(pomoT); pintarEstudio(); return; }
+    pomoReloj(p);
+  }, 1000);
+}
+function pomoReloj(p, raiz){
+  const q = sel => (raiz || document).querySelector(sel), t = q("#pomo-t"), a = q("#pomo-arco"), h = q("#pomo-h"); if (!t || !a) return;
+  const ahora = Date.now(), rest = Math.max(0, p.dur * 60 - Math.floor(pomoPasado(p, ahora) / 1000));
+  t.textContent = `${dos(Math.floor(rest / 60))}:${dos(rest % 60)}`;
+  a.setAttribute("stroke-dashoffset", String(POMO_C * rest / (p.dur * 60)));
+  if (h) h.textContent = p.desde ? `${hhmm(new Date(p.inicio))} → ${hhmm(new Date(ahora + rest * 1000))}` : "En pausa";
+}
+function pomoEstado(x){
+  return ({local: ["pendiente", "oro"], enviada: ["pendiente", "oro"], hecha: ["en el PC", "ok"]})[x.estado] || ["rechazado", "rojo"];
+}
+function pomoNodos(){
+  const nodos = [], p = POMO.leer(), po = datos && datos.pomo;
+  if (p){
+    const reloj = el("div", {class: "pomo-reloj"},
+      sv("svg", {viewBox: "0 0 200 200", "aria-hidden": "true"},
+        sv("circle", {cx: 100, cy: 100, r: POMO_R, fill: "none", stroke: "#1B3558", "stroke-width": 10}),
+        sv("circle", {id: "pomo-arco", cx: 100, cy: 100, r: POMO_R, fill: "none", stroke: "#C9A84C", "stroke-width": 10, "stroke-linecap": "round",
+          "stroke-dasharray": POMO_C, "stroke-dashoffset": POMO_C, transform: "rotate(-90 100 100)"})),
+      el("div", {class: "pomo-centro"}, el("div", {class: "num", id: "pomo-t"}), el("div", {class: "sub", texto: `de ${p.dur} min`})));
+    const tj = el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Enfoque"}), reloj,
+      el("p", {style: "text-align:center", texto: p.tipo === "anki" ? p.nombre : `Tema ${p.tema} · ${p.nombre}`}),
+      el("p", {class: "sub", id: "pomo-h", style: "text-align:center;margin-top:4px"}),
+      el("div", {class: "pomo-botones"}, el("button", {class: "boton", onclick: pomoAlternar}, p.desde ? "Pausar" : "Reanudar"),
+        el("button", {class: "boton", onclick: pomoFinalizar}, "Finalizar")));
+    pomoReloj(p, tj); nodos.push(tj);
+  } else if (po && (po.temas || []).length){
+    if (!po.temas.some(o => pomoClave(o) === pomoUI.sel)) pomoUI.sel = pomoClave(po.temas[0]);
+    const ocupado = pomoPcOcupado();
+    const marca = el("input", {type: "checkbox", checked: pomoAlarma(), onchange: ev => LS.poner("g_pomo_alarma", ev.currentTarget.checked)});
+    nodos.push(tarjeta("Pomodoro",
+      el("div", {class: "pomo-temas"}, po.temas.map(o => el("button", {class: "pomo-tema" + (pomoClave(o) === pomoUI.sel ? " sel" : ""),
+        onclick: () => { pomoUI.sel = pomoClave(o); pintarEstudio(); }}, el("span", {class: "n", texto: o[0] === "anki" ? "A" : String(o[1])}), el("span", {texto: o[2]})))),
+      fila(el("span", {class: "etq", texto: "Duración"}), el("span", {class: "num", texto: `${po.dur} min`}), "pomo-dur"),
+      el("label", {class: "pomo-check"}, marca, el("span", {texto: "Temporizador del iPhone"})),
+      ocupado ? el("div", {class: "aviso", style: "margin-top:12px", texto: `Pomodoro en marcha en el PC${po.pc.fin ? " · hasta las " + po.pc.fin : ""}`}) : null,
+      el("button", {class: "boton dorado", style: "width:100%;margin-top:12px", disabled: ocupado, onclick: pomoEmpezar}, "Empezar")));
+  }
+  const hechos = COLA.leer().filter(x => x.tipo === "pomodoro").slice(-8).reverse();
+  if (hechos.length) nodos.push(tarjeta("Hechos en el móvil", hechos.map(x => {
+    const [tx, cl] = pomoEstado(x), cuando = new Date(x.datos.inicio);
+    return fila(el("div", {}, el("div", {texto: x.resumen}), el("div", {class: "sub", texto: `${hoyLocal() === `${cuando.getFullYear()}-${dos(cuando.getMonth() + 1)}-${dos(cuando.getDate())}` ? "" : `${cuando.getDate()}/${cuando.getMonth() + 1} · `}${hhmm(cuando)}–${hhmm(new Date(x.datos.fin))}${x.estado === "rechazada" && x.resultado ? " · " + x.resultado : ""}`})), chip(tx, cl));
+  })));
+  return nodos;
 }
 
 /* ---------- sonido y animaciones (todo generado en el propio iPhone, sin archivos ni internet) ---------- */
@@ -1097,6 +1537,8 @@ $("nav").onclick = ev => { const b = ev.target.closest("button"); if (b) ir(b.da
 setInterval(() => { if (!document.hidden && !$("v-app").hidden) cargar(); }, 20000);
 setInterval(pintarCabecera, 30000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("v-app").hidden) cargar(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (pomoRevisar()) pintarEstudio(); else if (POMO.leer()) { pomoTic(); const p = POMO.leer(); pomoReloj(p); } } });
+if (POMO.leer()) { if (!pomoRevisar()) pomoTic(); }
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 arrancar();
 </script>
