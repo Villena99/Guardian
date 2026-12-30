@@ -1,0 +1,1546 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guardian">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A1424">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<title>Guardian</title>
+<style>
+:root{--fondo:#0A1424;--panel:#101F37;--panel2:#14284A;--panel3:#1B3558;--borde:#223C61;--borde2:#2B4A74;--texto:#E4EAF3;--suave:#8EA0BA;--plata:#C7D0DE;--oro:#C9A84C;--ok:#4FAE7F;--okt:#7ACFA3;--rojo:#D2605F;--acero:#6F8FB8;
+ --cond:"Avenir Next Condensed","Barlow Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;--cuerpo:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.4 var(--cuerpo)}
+body{padding:env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 84px) max(16px,env(safe-area-inset-left));min-height:100vh}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit}
+.etq{font-family:var(--cond);font-weight:600;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--suave)}
+.cab{display:flex;align-items:center;gap:10px;padding:12px 0 6px}
+.cab .logo{width:34px;height:34px;border-radius:8px;flex:none}
+.cab .marca{flex:1;min-width:0}
+.cab h1{font-family:var(--cond);font-weight:700;font-size:20px;letter-spacing:.16em;line-height:1}
+.cab small{display:block;font-size:12px;color:var(--suave);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icono-btn{width:44px;height:44px;border-radius:8px;border:1px solid var(--borde2);background:var(--panel);display:grid;place-items:center;flex:none;padding:0}
+.icono-btn svg{width:22px;height:22px}
+.chip-racha{border:1px solid var(--borde2);border-radius:6px;padding:6px 10px;font-family:var(--cond);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--plata);white-space:nowrap}
+.tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:6px;padding:14px;margin:10px 0}
+.tarjeta>.etq{display:block;margin-bottom:8px}
+.heroe{background:linear-gradient(180deg,var(--panel2),#0F2038);border-color:var(--borde2);position:relative;padding:16px 16px 14px}
+.heroe::before{content:"";position:absolute;left:0;top:0;width:44px;height:3px;background:var(--oro)}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fila+.fila{border-top:1px solid var(--panel3);margin-top:9px;padding-top:9px}
+.sub{color:var(--suave);font-size:13px}
+.num{font-family:var(--cond);font-weight:700;font-variant-numeric:tabular-nums}
+.oro{color:var(--oro)}
+.chip{display:inline-block;padding:2px 9px;border-radius:3px;font-size:12px;font-weight:600;border:1px solid var(--borde2);color:#9DB0CB;background:#1B2D4A;white-space:nowrap}
+.chip.ok{color:var(--okt);border-color:#2F6B55;background:#17382F}.chip.oro{color:var(--oro);border-color:#5B4F22;background:#2A2615}.chip.rojo{color:#F0A3A2;border-color:#7A3B3B;background:#3A1F22}
+.rejilla2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.rejilla2 .tarjeta{margin:0}
+.barra{height:5px;background:var(--panel3);margin-top:8px}
+.barra i{display:block;height:100%;background:var(--plata)}
+.barra.oro i{background:var(--oro)}
+.anillo-fila{display:flex;align-items:center;gap:16px}
+.tarea{align-items:flex-start}
+.tarea .nombre{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500;font-size:15px}
+.tarea.hecha .nombre{color:var(--suave)}.tarea.hecha .tn{text-decoration:line-through}
+.marca-t{width:22px;height:22px;border:1.5px solid var(--acero);border-radius:3px;flex:none;display:grid;place-items:center;margin-top:2px}
+.hecha .marca-t{background:var(--ok);border-color:var(--ok)}
+button.boton{background:var(--panel3);border:1px solid var(--acero);border-radius:4px;padding:9px 14px;min-height:40px}
+button.dorado{background:var(--oro);color:#17120A;border-color:var(--oro);font-weight:600}
+button.mini{min-height:38px;padding:7px 13px;font-size:14px}
+button:disabled{opacity:.5}
+input{width:100%;font:inherit;color:var(--texto);background:#0C1A2E;border:1px solid var(--borde2);border-radius:4px;padding:12px;margin:6px 0 12px}
+label{font-size:13px;color:var(--suave)}
+nav.inferior{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;background:#0C1A2Eee;border-top:1px solid var(--borde);padding:8px max(8px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(8px,env(safe-area-inset-left));backdrop-filter:blur(8px);z-index:5}
+nav.inferior button{flex:1;background:none;border:0;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;min-height:48px}
+nav.inferior svg{width:24px;height:24px}
+nav.inferior span{font-family:var(--cond);font-weight:600;font-size:13px;letter-spacing:.14em}
+nav.inferior button.activa{color:var(--oro)}
+.aviso{padding:10px 12px;border-radius:4px;background:var(--panel3);border:1px solid var(--borde2);margin:10px 0;font-size:14px}
+.aviso.mal{border-color:var(--rojo);color:#F0B9B8}
+.texto{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.titulo-pag{font-family:var(--cond);font-weight:700;font-size:26px;letter-spacing:.06em;text-transform:uppercase;padding:10px 0 2px}
+.vacio{color:var(--suave);font-size:14px;padding:6px 0}
+.pomo-temas{display:flex;flex-direction:column;gap:6px}
+.pomo-tema{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--borde);border-radius:6px;background:var(--panel2);text-align:left;font:inherit;color:inherit;width:100%}
+.pomo-tema.sel{border-color:var(--oro);box-shadow:inset 3px 0 0 var(--oro)}
+.pomo-tema .n{font-family:var(--cond);font-weight:700;color:var(--oro);width:26px;flex:none}
+.pomo-tema span:last-child{font-size:14px;min-width:0}
+.pomo-dur{margin-top:14px}
+.pomo-check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:var(--texto)}
+.pomo-check input{width:20px;height:20px;margin:0;padding:0;accent-color:var(--oro);flex:none}
+.pomo-reloj{position:relative;width:200px;height:200px;margin:8px auto 4px;display:grid;place-items:center}
+.pomo-reloj svg{position:absolute;inset:0;width:100%;height:100%}
+.pomo-centro{position:relative;text-align:center}
+.pomo-centro .num{font-size:52px;line-height:1}
+.pomo-botones{display:flex;gap:8px;margin-top:12px}.pomo-botones .boton{flex:1}
+.cab-t{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cab-t .etq{margin:0}
+.mas{width:36px;height:36px;border-radius:6px;border:1px solid var(--oro);background:none;color:var(--oro);font-size:22px;line-height:1;display:grid;place-items:center;padding:0;flex:none}
+.obj{margin-top:8px}.obj .barra{margin-top:5px}.barra.ok i{background:var(--ok)}
+.rojo-t{color:#F0A3A2}
+.vivo{font-family:var(--cond);font-weight:700;font-variant-numeric:tabular-nums;font-size:30px;line-height:1;color:var(--texto)}
+.mins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.mins button{min-height:44px;border-radius:6px;border:1px solid var(--borde2);background:var(--panel2);color:var(--plata);font-family:var(--cond);font-weight:700;font-size:16px}
+.pag{display:flex;gap:8px;align-items:center;margin-top:12px}.pag input{margin:0;width:96px;text-align:center}.pag .boton{flex:1}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.leyenda span{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--suave)}
+.leyenda i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.marca-t.pend{border-style:dashed}
+.fila.sin-borde{border:0;margin-top:0;padding-top:0}
+.bloc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nota{border-radius:6px;padding:10px;background:var(--panel);border:1px solid var(--borde);border-top:4px solid var(--c);text-align:left;font:inherit;color:inherit;min-height:110px;overflow:hidden;width:100%}
+.nota .nt{display:block;font-weight:700;font-size:14px;margin-bottom:4px;overflow-wrap:anywhere}
+.nota .txt{font-size:12px;color:var(--plata);line-height:1.35;max-height:110px;overflow:hidden;overflow-wrap:anywhere}
+.nota .txt p,.editor p{margin:0 0 3px}.nota .txt ul,.nota .txt ol{margin:0;padding-left:16px}
+.nota .pend{display:inline-block;margin-top:6px;font-size:11px;color:var(--oro)}
+ul.casilla,.nota .txt ul.casilla{list-style:none;padding-left:0}
+ul.casilla li::before{content:"☐ ";color:var(--suave)}
+ul.casilla li.hecha::before{content:"☑ ";color:var(--oro)}
+ul.casilla li.hecha{color:var(--suave);text-decoration:line-through}
+.barra-t{display:flex;gap:6px;margin:10px 0 8px}
+.barra-t button{flex:1;min-height:42px;border-radius:6px;border:1px solid var(--borde2);background:var(--panel2);color:var(--plata);font-size:16px;padding:0}
+input.tit-nota{border:0;border-bottom:1px solid var(--borde2);border-radius:0;background:none;font-weight:600;font-size:18px;padding:8px 2px;margin:0}
+.editor{min-height:240px;background:var(--panel);border:1px solid var(--borde);border-top:4px solid var(--c);border-radius:6px;padding:12px;outline:none;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.editor ul,.editor ol{padding-left:22px;margin:4px 0}.editor ul.casilla{padding-left:0}
+.colores{display:flex;gap:6px;margin:12px 0;justify-content:space-between}
+.colores button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;padding:0}
+.colores button.sel{border-color:#fff}
+.pie-nota{display:flex;gap:8px}.pie-nota .boton{flex:1}
+.portada-h{width:48px;flex:none;aspect-ratio:2/3;border-radius:2px 4px 4px 2px;overflow:hidden;background:#1B3558;display:flex;align-items:flex-end}
+.portada-h img{width:100%;height:100%;object-fit:cover;display:block}
+.portada-h span{padding:4px;font-family:var(--cond);font-weight:700;font-size:10px;line-height:1.05;color:#fffd;overflow-wrap:anywhere}
+#hoja{position:fixed;inset:0;z-index:30;background:rgba(3,8,16,.7);display:flex;align-items:flex-end}
+#hoja .caja{width:100%;background:var(--panel);border-top:1px solid var(--borde2);border-radius:16px 16px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px)}
+#hoja .asa{width:40px;height:4px;border-radius:2px;background:var(--borde2);margin:0 auto 12px}
+#hoja .dias{display:flex;gap:6px;margin:6px 0 12px}
+#hoja .dias button{flex:1;min-height:40px;border-radius:6px;border:1px solid var(--borde2);background:var(--panel2);color:var(--plata);font-family:var(--cond);font-weight:700}
+#hoja .dias button.sel{border-color:var(--oro);color:var(--oro)}
+[hidden]{display:none!important}
+
+/* panel lateral */
+#velo{position:fixed;inset:0;background:rgba(3,8,16,.62);opacity:0;pointer-events:none;transition:opacity .22s;z-index:20}
+#velo.abierto{opacity:1;pointer-events:auto}
+#panel{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);background:#0C1A2E;border-right:1px solid var(--borde2);transform:translateX(-102%);transition:transform .25s ease;z-index:21;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 0 calc(env(safe-area-inset-bottom) + 14px) env(safe-area-inset-left)}
+#panel.abierto{transform:none}
+#panel .cabp{display:flex;align-items:center;gap:10px;padding:0 16px 14px;border-bottom:1px solid var(--borde)}
+#panel .cabp img{width:34px;height:34px;border-radius:8px}
+#panel .cabp b{font-family:var(--cond);font-size:20px;letter-spacing:.22em}
+#panel .cabp .icono-btn{margin-left:auto}
+#panel .lista{flex:1;overflow-y:auto;padding:8px 0}
+#panel .item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:13px 16px;min-height:52px;color:var(--texto)}
+#panel .item svg{width:22px;height:22px;color:var(--acero);flex:none}
+#panel .item .t{font-weight:500;font-size:16px}
+#panel .item .d{display:block;font-size:12px;color:var(--suave)}
+#panel .item.activa{background:var(--panel);border-left-color:var(--oro)}
+#panel .item.activa svg{color:var(--oro)}
+#panel .pie{padding:10px 16px 0;border-top:1px solid var(--borde);font-size:12px;color:var(--suave)}
+body.panel-abierto{overflow:hidden}
+
+/* calendario */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px}
+.cal .dsem{font-family:var(--cond);font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--suave);text-align:center;padding:2px 0}
+.cal button{aspect-ratio:1/1;min-height:42px;background:#0C1A2E;border:1px solid var(--panel3);border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0;font-size:14px}
+.cal button.hoy{border-color:var(--oro);color:var(--oro)}
+.cal button.sel{background:var(--panel3);border-color:var(--plata)}
+.cal button.vacio-d{visibility:hidden}
+.cal .puntos{display:flex;gap:2px;height:5px}
+.cal .puntos i{width:5px;height:5px;border-radius:50%;background:var(--acero)}
+.cal .puntos i.c{background:var(--oro)}.cal .puntos i.l{background:var(--ok)}
+.filtros{display:flex;gap:8px;margin:10px 0}
+.filtros button{flex:1;border:1px solid var(--borde2);background:var(--panel);border-radius:4px;padding:9px 6px;min-height:40px;font-size:14px;color:var(--suave)}
+.filtros button.activa{color:var(--oro);border-color:var(--oro);background:#1A1F2A}
+svg.graf{width:100%;height:auto;display:block}
+#celebra{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#14284Aee,#070E1Af4 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:40;opacity:0;animation:fin .35s forwards}
+@keyframes fin{to{opacity:1}}
+#celebra .t1{font-family:'Barlow Condensed',sans-serif;letter-spacing:.3em;font-size:14px;color:var(--oro);opacity:0;animation:up .6s .9s forwards}
+#celebra .t2{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:38px;line-height:1.05;opacity:0;animation:up .6s 1.15s forwards;margin-top:6px}
+#celebra .t3{font-size:14px;color:var(--suave);margin-top:8px;opacity:0;animation:up .6s 1.5s forwards}
+#celebra .hint{position:absolute;bottom:18px;font-size:12px;color:var(--suave);opacity:0;animation:fin .5s 3s forwards}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#celebra .sh{animation:pop .9s cubic-bezier(.2,1.4,.4,1) .1s both}
+@keyframes pop{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+#celebra .burst{position:absolute;width:120px;height:120px;border-radius:50%;border:2px solid var(--oro);opacity:0;animation:burst 1.2s .5s ease-out forwards}
+@keyframes burst{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+#celebra .rays{position:absolute;width:260px;height:260px;opacity:0;animation:fin 1s .4s forwards,spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#celebra .xp{width:210px;height:8px;background:var(--panel3);border-radius:4px;overflow:hidden;margin-top:18px;opacity:0;animation:fin .4s 1.6s forwards}
+#celebra .xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C7D0DE,#C9A84C);animation:fill 1.1s 1.8s ease-out forwards}
+@keyframes fill{to{width:100%}}
+#celebra .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--oro);opacity:0;animation:spark 1.4s .6s ease-out forwards}
+@keyframes spark{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+.draw{stroke-dasharray:24;stroke-dashoffset:24;animation:dr .45s .25s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.boxok{animation:boxok .3s .15s forwards}
+@keyframes boxok{to{background:var(--ok);border-color:var(--ok)}}
+.strike{animation:strike .4s .5s forwards}
+@keyframes strike{to{color:var(--suave);text-decoration:line-through}}
+.plus{position:absolute;right:6px;top:2px;font-family:var(--cond);font-weight:700;font-size:22px;color:var(--oro);opacity:0;animation:plus 1.2s .55s ease-out forwards;pointer-events:none}
+@keyframes plus{0%{opacity:0;transform:translateY(6px)}30%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+#celebra .ringc{stroke-dasharray:314;stroke-dashoffset:314;animation:ring 1.4s .3s ease-out forwards}
+@keyframes ring{to{stroke-dashoffset:0}}
+#celebra .glow{animation:glow 1.6s 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 2px #C9A84C55)}to{filter:drop-shadow(0 0 14px #C9A84Caa)}}
+#celebra .dot{width:26px;height:26px;border-radius:6px;border:1.5px solid #6F8FB8;opacity:0;animation:dotin .3s forwards, dotok .25s forwards}
+@keyframes dotin{to{opacity:1}}
+@keyframes dotok{to{background:var(--ok);border-color:var(--ok)}}
+#celebra .count{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:64px;color:var(--okt);line-height:1}
+#celebra .lock{animation:unlock .6s .5s forwards}
+@keyframes unlock{to{transform:translateY(-6px) rotate(-18deg);opacity:0}}
+#celebra .reward{width:170px;height:200px;border:1px solid var(--oro);border-radius:8px;background:linear-gradient(160deg,#1C3A66,#0F2038);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:rise .8s .9s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes rise{from{transform:translateY(60px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+#celebra .shine{position:absolute;top:0;bottom:0;width:40px;background:linear-gradient(90deg,transparent,#fff5,transparent);transform:skewX(-20deg);left:-60px;animation:shine 1s 1.8s forwards}
+@keyframes shine{to{left:220px}}
+#celebra .cnum{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:96px;line-height:1;color:var(--texto)}
+#celebra .badge{border:1px solid var(--oro);color:var(--oro);border-radius:3px;padding:3px 10px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.2em;font-size:13px;opacity:0;animation:up .5s 1.4s forwards;margin-top:10px}
+#celebra .flash{position:absolute;inset:0;background:#C9A84C;opacity:0;animation:flash .7s .9s ease-out}
+@keyframes flash{0%{opacity:.45}100%{opacity:0}}
+#celebra .tick{animation:bump .5s .9s both}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25);color:#C9A84C}100%{transform:scale(1);color:#C9A84C}}
+#celebra.quieta *{animation-duration:.01s!important;animation-delay:0s!important}
+/* físicas */
+input[type=checkbox]{width:22px;height:22px;margin:0;flex:none;accent-color:#C9A84C}
+.pref{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;min-height:44px}
+.pref+.pref{border-top:1px solid var(--panel3)}
+button.grande{width:100%;min-height:52px;font-size:17px;font-weight:700}
+button.linea{background:none;border:1px solid var(--borde2);border-radius:4px;padding:9px 12px;min-height:40px;color:var(--plata)}
+.cab-sub{display:flex;align-items:center;gap:10px;padding:8px 0}
+.cab-sub .t{flex:1;min-width:0;font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.stp{display:flex;align-items:center;gap:5px}
+.stp button{width:38px;height:42px;border:1px solid var(--borde2);background:#0C1A2E;border-radius:6px;font-size:22px;line-height:1;color:var(--plata);padding:0}
+.stp .v{min-width:40px;text-align:center;font-family:var(--cond);font-weight:700;font-size:24px;font-variant-numeric:tabular-nums}
+.stp .u{font-size:11px;color:var(--suave);margin-left:-2px}
+.serie{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--panel3);flex-wrap:wrap}
+.serie .n{width:16px;color:var(--suave);font-family:var(--cond);font-weight:700;flex:none}
+.serie .resumen{flex:1;min-width:0;color:var(--okt);font-weight:500}
+.serie .et{flex:1 1 100%;font-size:13px;color:var(--suave)}
+.serie input.mini-in{width:84px;margin:0;padding:9px 8px;text-align:center}
+.chk{margin-left:auto;width:44px;height:44px;border-radius:8px;border:1.5px solid var(--acero);background:none;display:grid;place-items:center;padding:0;flex:none}
+.chk.d{background:var(--ok);border-color:var(--ok)}
+.det{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%;padding:2px 0 4px 24px}
+.det label{display:flex;flex-direction:column;gap:2px;font-size:11px}
+.det input{width:64px;margin:0;padding:7px 6px;text-align:center}
+.det input.largo{width:150px;text-align:left}
+.ej-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ej-cab b{overflow-wrap:anywhere}
+.ult{font-size:12px;color:var(--suave);margin-top:4px}
+.barra-progreso{height:5px;background:var(--panel3);margin:6px 0 2px}.barra-progreso i{display:block;height:100%;background:var(--oro)}
+#descanso{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 72px);background:#14284A;border:1px solid var(--oro);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:12px;z-index:8;box-shadow:0 8px 24px #0008}
+#descanso .t{font-family:var(--cond);font-weight:700;font-size:32px;color:var(--oro);font-variant-numeric:tabular-nums;min-width:64px}
+#descanso .d{flex:1;font-size:12px;color:var(--plata);min-width:0}
+#descanso button{background:none;border:1px solid var(--borde2);border-radius:4px;padding:8px 10px;min-height:40px;color:var(--plata)}
+#descanso.fin{animation:parpadeo .5s 4}
+@keyframes parpadeo{50%{background:#3A3010}}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.semana .dia{padding:6px 0;border:1px solid var(--panel3);border-radius:4px;font-size:12px;color:var(--suave)}
+.semana .dia b{display:block;font-family:var(--cond);font-size:15px;color:var(--texto)}
+.semana .dia.hoy{border-color:var(--oro)}
+.semana .dia.ok{background:#17382F;border-color:#2F6B55}
+.semana .dia.ok i{color:var(--okt);font-style:normal}
+.semana .dia i{display:block;height:14px;font-size:12px;line-height:14px;color:var(--oro);font-style:normal}
+.prueba{padding:8px 0}.prueba+.prueba{border-top:1px solid var(--panel3)}
+.estante{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;padding:4px 2px 10px;border-bottom:6px solid var(--panel3);margin-bottom:12px}
+.libro{background:none;border:0;padding:0;text-align:left;display:block;min-width:0}
+.libro .portada{position:relative;aspect-ratio:2/3;border-radius:2px 5px 5px 2px;overflow:hidden;box-shadow:5px 7px 14px #0007;background:#1B3558;display:flex;align-items:flex-end}
+.libro .portada::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:3px;background:#0003}
+.libro .portada img{width:100%;height:100%;object-fit:cover;display:block}
+.libro .portada span{padding:8px 7px;font-family:var(--cond);font-weight:700;font-size:14px;line-height:1.05;color:#fffd;overflow-wrap:anywhere}
+.libro small{display:block;margin-top:6px;font-size:11px;color:var(--suave);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ficha{position:fixed;inset:0;background:rgba(3,8,16,.82);z-index:30;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px}
+#ficha .caja{width:min(100%,380px);max-height:100%;overflow:auto;background:#0C1A2E;border:1px solid var(--borde2);border-radius:8px;padding:18px 16px}
+#ficha .grande-portada{width:min(55%,200px);aspect-ratio:2/3;margin:0 auto 14px;border-radius:3px 7px 7px 3px;overflow:hidden;box-shadow:8px 10px 24px #000a;background:#1B3558;display:flex;align-items:flex-end}
+#ficha .grande-portada img{width:100%;height:100%;object-fit:cover}
+#ficha .grande-portada span{padding:12px;font-family:var(--cond);font-weight:700;font-size:24px;color:#fffd;overflow-wrap:anywhere}
+.emblema{display:block;margin:0 auto;height:130px;width:auto;filter:drop-shadow(0 4px 12px #0009)}
+body.con-descanso{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)}
+</style>
+</head>
+<body>
+<header class="cab" id="cab">
+  <button class="icono-btn" id="b-menu" aria-label="Abrir el menú" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#C7D0DE" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <img class="logo" src="icono-192.png" alt="" width="34" height="34">
+  <div class="marca"><h1>GUARDIAN</h1><small id="actualizado">—</small></div>
+  <span class="chip-racha" id="chip-racha" hidden></span>
+</header>
+<div id="avisos"></div>
+
+<main id="v-config" hidden>
+  <div class="tarjeta"><span class="etq">Primer uso</span>
+    <p class="sub">Abre el <b>enlace de configuración</b> que copiaste desde Guardian en el PC (Ajustes → Perfil → iPhone…). Así se rellenan solos la dirección de tu Supabase, la clave pública y tu correo.</p>
+    <p class="sub" style="margin-top:10px">Si instalaste la app en la pantalla de inicio, pega aquí el enlace (la app instalada no recibe el enlace que abres en Safari):</p>
+    <label for="c-e">Enlace de configuración</label><input id="c-e" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://…#cfg=…">
+    <button class="boton" id="b-pegar">Usar este enlace</button>
+    <p class="sub" style="margin-top:18px">O escríbelos a mano:</p>
+    <label for="c-u">URL de Supabase</label><input id="c-u" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://xxxx.supabase.co">
+    <label for="c-k">Clave pública (anon / publishable)</label><input id="c-k" autocapitalize="off" autocomplete="off">
+    <label for="c-c">Correo</label><input id="c-c" type="email" autocapitalize="off" autocomplete="username">
+    <button class="boton dorado" id="b-cfg">Continuar</button></div>
+</main>
+
+<main id="v-login" hidden>
+  <div class="tarjeta"><span class="etq">Entrar</span>
+    <p class="sub" style="margin-bottom:10px">Se escribe una sola vez en este iPhone. La frase es la misma de sincronización del PC y solo sirve para descifrar tu día aquí.</p>
+    <label for="l-p">Contraseña de la nube</label><input id="l-p" type="password" autocomplete="current-password">
+    <label for="l-f">Frase de sincronización</label><input id="l-f" type="password" autocomplete="off">
+    <button class="boton dorado" id="b-entrar">Entrar</button></div>
+</main>
+
+<main id="v-app" hidden>
+  <section id="t-hoy"></section>
+  <section id="t-estudio" hidden></section>
+  <section id="t-fisicas" hidden></section>
+  <section id="t-habitos" hidden></section>
+  <section id="p-notas" hidden></section>
+  <section id="p-diario" hidden></section>
+  <section id="p-ajustes" hidden></section>
+  <section id="p-libros" hidden></section>
+  <section id="p-estadisticas" hidden></section>
+  <section id="p-pase" hidden></section>
+  <section id="p-calendario" hidden></section>
+  <section id="p-temario" hidden></section>
+</main>
+
+<nav class="inferior" id="nav" hidden aria-label="Secciones principales">
+  <button data-t="hoy" class="activa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2.5 20 5.500v6c0 5-3.400 8.500-8 10-4.600-1.500-8-5-8-10v-6z"/></svg><span>HOY</span></button>
+  <button data-t="estudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2.500h6"/></svg><span>ESTUDIO</span></button>
+  <button data-t="habitos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21c-4.5-2.500-8-6-8-10a4 4 0 0 1 8-1.500A4 4 0 0 1 20 11c0 4-3.500 7.500-8 10z"/></svg><span>HÁBITOS</span></button>
+  <button data-t="fisicas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg><span>FÍSICAS</span></button>
+</nav>
+
+<div id="velo"></div>
+<aside id="panel" role="dialog" aria-modal="true" aria-label="Menú" aria-hidden="true">
+  <div class="cabp"><img src="icono-192.png" alt="" width="34" height="34"><b>GUARDIAN</b>
+    <button class="icono-btn" id="b-cerrar-panel" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="#C7D0DE" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="lista" id="lista-panel"></div>
+  <div class="pie" id="pie-panel"></div>
+</aside>
+
+<script>
+"use strict";
+const VERSION_APP = "0.39.0";
+const LS = {
+  leer(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  poner(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  quitar(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+const $ = id => document.getElementById(id);
+const VUELTAS = 600000, PREFIJO = "guardian-movil-v1:";
+let cfg = LS.leer("g_cfg"), sesion = LS.leer("g_sesion"), clave = null, datos = null, actual = "hoy", ocupado = false, enPeticion = false;
+const ui = {mes: 1, dia: "", filtro: "pendientes", rangos: false, confirmarSalir: false};
+const SVGNS = "http://www.w3.org/2000/svg";
+
+/* ---------- utilidades ---------- */
+function el(tag, props, ...hijos){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(props || {})){
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "texto") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const h of hijos.flat()) if (h != null && h !== false) e.append(h.nodeType ? h : document.createTextNode(String(h)));
+  return e;
+}
+function sv(tag, props, ...hijos){
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k,v] of Object.entries(props || {})) e.setAttribute(k, v);
+  for (const h of hijos.flat()) if (h) e.append(h);
+  return e;
+}
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const b64txt = u8 => btoa(String.fromCharCode(...u8));
+function avisar(texto, mal){ const a = $("avisos"); a.replaceChildren(texto ? el("div", {class: "aviso" + (mal ? " mal" : ""), texto}) : ""); }
+function hms(s){ s = Math.max(0, Math.round(s)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60); return h ? `${h} h ${String(m).padStart(2,"0")}` : `${m} min`; }
+function hace(iso){
+  const s = (Date.now() - new Date(iso).getTime())/1000;
+  if (!isFinite(s)) return "—"; if (s < 90) return "ahora mismo"; if (s < 3600) return `hace ${Math.round(s/60)} min`;
+  if (s < 86400) return `hace ${Math.round(s/3600)} h`; return `hace ${Math.round(s/86400)} d`;
+}
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIAS_SEM = ["L","M","X","J","V","S","D"];
+function fechaLarga(iso){ const d = new Date(iso + "T12:00:00"); return isFinite(d) ? `${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}` : iso; }
+function fechaCorta(iso){ const d = new Date(iso + "T12:00:00"); return isFinite(d) ? `${d.getDate()} ${MESES[d.getMonth()].slice(0,3)} ${d.getFullYear()}` : iso; }
+function vista(cual){ for (const v of ["v-config","v-login","v-app"]) $(v).hidden = v !== cual; $("nav").hidden = cual !== "v-app"; $("b-menu").hidden = cual !== "v-app"; if (cual !== "v-app") cerrarPanel(); }
+function tarjeta(titulo, ...hijos){ return el("div", {class: "tarjeta"}, titulo ? el("span", {class: "etq", texto: titulo}) : null, ...hijos); }
+function fila(izq, der, extra){ return el("div", {class: "fila" + (extra ? " " + extra : "")}, izq, der); }
+function chip(texto, tipo){ return el("span", {class: "chip " + (tipo || ""), texto}); }
+function barra(pct, oro){ return el("div", {class: "barra" + (oro ? " oro" : "")}, el("i", {style: `width:${Math.max(0, Math.min(100, pct))}%`})); }
+function paginaTitulo(texto){ return el("h2", {class: "titulo-pag", texto}); }
+function sinDatos(que){ return tarjeta(null, el("p", {class: "vacio", texto: `Todavía no hay datos de ${que}. Actualiza Guardian en el PC (v0.36 o superior) y deja la aplicación abierta un minuto.`})); }
+const ICONOS = {
+  notas: ["M5 3h10l4 4v14H5z", "M15 3v4h4M8 11h8M8 15h8M8 19h5"],
+  diario: ["M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"],
+  ajustes: ["M12 15.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z", "M19.400 15a1.700 1.700 0 0 0 .3 1.800l.1.1a2 2 0 1 1-2.800 2.800l-.1-.1a1.700 1.700 0 0 0-1.800-.3 1.700 1.700 0 0 0-1 1.500V21a2 2 0 1 1-4 0v-.1a1.700 1.700 0 0 0-1.100-1.500 1.700 1.700 0 0 0-1.800.3l-.1.100a2 2 0 1 1-2.800-2.800l.1-.1a1.700 1.700 0 0 0 .3-1.800 1.700 1.700 0 0 0-1.500-1H3a2 2 0 1 1 0-4h.1a1.700 1.700 0 0 0 1.500-1.100 1.700 1.700 0 0 0-.3-1.800l-.1-.1a2 2 0 1 1 2.800-2.800l.1.100a1.700 1.700 0 0 0 1.800.3H9a1.700 1.700 0 0 0 1-1.500V3a2 2 0 1 1 4 0v.1a1.700 1.700 0 0 0 1 1.500 1.700 1.700 0 0 0 1.800-.3l.1-.1a2 2 0 1 1 2.800 2.800l-.1.100a1.700 1.700 0 0 0-.3 1.800V9a1.700 1.700 0 0 0 1.500 1H21a2 2 0 1 1 0 4h-.1a1.700 1.700 0 0 0-1.500 1z"],
+  libros: ["M4 4.500A2.500 2.500 0 0 1 6.500 2H20v17H6.500A2.500 2.500 0 0 0 4 21.500z", "M4 19.500A2.500 2.500 0 0 1 6.500 17H20"],
+  estadisticas: ["M4 20V10M10 20V4M16 20v-7M22 20H2"],
+  pase: ["M12 2l2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 16.800 6.100 20l1.200-6.500L2.500 8.900 9.100 8z"],
+  calendario: ["M3 6h18v15H3zM3 10h18M8 2v4M16 2v4"],
+  temario: ["M8 6h13M8 12h13M8 18h13M3.500 6h.01M3.500 12h.01M3.500 18h.01"]
+};
+function icono(nombre){ return sv("svg", {viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.8", "aria-hidden": "true"}, ICONOS[nombre].map(d => sv("path", {d}))); }
+const MENU = [
+  ["notas", "Bloc de notas", "Tus notas"], ["diario", "Diario", "Auditorías y entradas"], ["ajustes", "Ajustes", "Cuenta y cerrar sesión"], ["libros", "Libros leídos", "Tu biblioteca"], ["estadisticas", "Estadísticas", "Rachas, mapa y estudio"],
+  ["pase", "Pase de batalla", "Nivel, rangos y recompensas"], ["calendario", "Calendario", "Eventos y cumpleaños"], ["temario", "Temario", "Temas por estudiar"]
+];
+
+/* ---------- configuración (enlace con # o formulario) ---------- */
+function leerEnlace(hash = location.hash){
+  const m = hash.match(/#cfg=([A-Za-z0-9_-]+)$/);
+  if (!m) return null;
+  try { let c = m[1].replace(/-/g,"+").replace(/_/g,"/"); while (c.length % 4) c += "=";
+    const d = JSON.parse(new TextDecoder().decode(b64(c))); return d && d.u && d.k && d.c ? {u: String(d.u).replace(/\/+$/,""), k: d.k, c: d.c} : null; } catch(e){ return null; }
+}
+function guardarCfg(c){
+  if (!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:\/])/.test(c.u)) { avisar("La URL de Supabase debe empezar por https://", true); return false; }
+  if (/service_role/.test(c.k) || (c.k.split(".").length === 3 && (()=>{ try { return JSON.parse(atob(c.k.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).role === "service_role"; } catch(e){ return false; } })())) {
+    avisar("Esa es la clave service_role: NO la uses. Hace falta la clave pública (anon / publishable).", true); return false; }
+  cfg = c; LS.poner("g_cfg", c); history.replaceState(null, "", location.pathname + location.search); return true;
+}
+
+/* ---------- Supabase ---------- */
+async function api(ruta, opciones = {}, conSesion = true){
+  const h = Object.assign({apikey: cfg.k, "Content-Type": "application/json"}, opciones.headers || {});
+  if (conSesion){ await asegurarToken(); h.Authorization = "Bearer " + sesion.token; }
+  let r; try { r = await fetch(cfg.u + ruta, Object.assign({}, opciones, {headers: h})); } catch(e){ throw new Error("Sin conexión con la nube."); }
+  if (!r.ok){
+    if (r.status === 401 && conSesion) { sesion.caduca = 0; }
+    let t = ""; try { const j = await r.json(); t = j.error_description || j.msg || j.message || ""; } catch(e){}
+    const er = new Error(t || `Error ${r.status} de la nube.`); er.status = r.status; throw er;
+  }
+  const txt = await r.text(); return txt ? JSON.parse(txt) : null;
+}
+function guardarSesion(j){
+  sesion = Object.assign({}, sesion || {}, {token: j.access_token, refresco: j.refresh_token, caduca: Date.now() + (j.expires_in - 60) * 1000, uid: j.user.id});
+  LS.poner("g_sesion", sesion);
+}
+async function asegurarToken(){
+  if (sesion && sesion.token && Date.now() < sesion.caduca) return;
+  if (!sesion || !sesion.refresco) throw new Error("Hay que volver a entrar.");
+  try { guardarSesion(await api("/auth/v1/token?grant_type=refresh_token", {method: "POST", body: JSON.stringify({refresh_token: sesion.refresco})}, false)); }
+  catch(e){ throw new Error("La sesión caducó: vuelve a entrar."); }
+}
+async function derivar(frase, uid){
+  const e = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", e.encode(frase), "PBKDF2", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", salt: e.encode(PREFIJO + uid), iterations: VUELTAS}, base, 256));
+}
+async function importar(u8){ return crypto.subtle.importKey("raw", u8, "AES-GCM", false, ["encrypt", "decrypt"]); }
+async function descifrar(paquete){
+  try { const p = typeof paquete === "string" ? JSON.parse(paquete) : paquete;
+    const claro = await crypto.subtle.decrypt({name: "AES-GCM", iv: b64(p.n)}, clave, b64(p.c)); return JSON.parse(new TextDecoder().decode(claro)); }
+  catch(e){ throw new Error("No se pudo descifrar: ¿la frase es la misma que en el PC?"); }
+}
+
+/* ---------- entrar ---------- */
+async function entrar(){
+  const p = $("l-p").value, f = $("l-f").value;
+  if (!p || !f) { avisar("Escribe la contraseña y la frase.", true); return; }
+  $("b-entrar").disabled = true; avisar("Entrando… (derivar la clave tarda unos segundos)");
+  try {
+    const j = await api("/auth/v1/token?grant_type=password", {method: "POST", body: JSON.stringify({email: cfg.c, password: p})}, false);
+    guardarSesion(j);
+    const k = await derivar(f, sesion.uid); sesion.clave = b64txt(k); LS.poner("g_sesion", sesion);
+    clave = await importar(k); $("l-p").value = ""; $("l-f").value = "";
+    avisar(""); await abrirApp();
+  } catch(e){ avisar(e.message, true); } finally { $("b-entrar").disabled = false; }
+}
+
+/* ---------- pantallas principales (diseño «Mando») ---------- */
+function pintarHoy(){
+  const s = $("t-hoy"); s.replaceChildren();
+  if (!datos) return;
+  const j = datos.juego, n = datos.nivel;
+  if (j){
+    const limite = (j.limite_min || 0) * 60, usado = j.usado_hoy_s || 0;
+    const finJ = j.activa && j.fin ? new Date(j.fin).getTime() : NaN;
+    const restante = j.activa ? (isNaN(finJ) ? j.restante_s : Math.max(0, (finJ - Date.now()) / 1000)) : Math.max(0, Math.min(j.disponible_hoy_s || 0, limite - usado));
+    const frac = limite ? Math.max(0, Math.min(1, restante / limite)) : 0;
+    const R = 50, C = 2 * Math.PI * R;
+    const anillo = sv("svg", {width: 116, height: 116, viewBox: "0 0 116 116", role: "img", "aria-label": `Quedan ${Math.round(restante/60)} minutos`},
+      sv("circle", {cx: 58, cy: 58, r: R, fill: "none", stroke: "#1B3558", "stroke-width": 8}),
+      sv("circle", {cx: 58, cy: 58, r: R, fill: "none", stroke: j.activa ? "#C9A84C" : "#6F8FB8", "stroke-width": 8, "stroke-dasharray": C, "stroke-dashoffset": C * (1 - frac), transform: "rotate(-90 58 58)"}),
+      isNaN(finJ) ? Object.assign(sv("text", {x: 58, y: 62, "text-anchor": "middle", fill: "#E4EAF3", "font-family": "Avenir Next Condensed, Arial Narrow, sans-serif", "font-weight": 700, "font-size": 32}), {textContent: String(Math.round(restante/60))}) : null,
+      isNaN(finJ) ? Object.assign(sv("text", {x: 58, y: 80, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 11, "letter-spacing": 2}), {textContent: j.activa ? "MIN" : "DISPON."}) : null);
+    const caja = isNaN(finJ) ? anillo : el("div", {style: "position:relative;width:116px;height:116px;flex:none"}, anillo,
+      el("div", {style: "position:absolute;inset:0;display:grid;place-items:center;text-align:center"}, el("div", {}, el("div", {class: "vivo", "data-fin": String(finJ), texto: mmss(restante)}), el("div", {class: "sub", texto: "quedan"}))));
+    s.append(el("div", {class: "tarjeta heroe"},
+      el("span", {class: "etq", texto: j.activa ? "Tiempo de juego · en sesión" : "Tiempo de juego · sin sesión"}),
+      el("div", {class: "anillo-fila", style: "margin-top:10px"}, caja,
+        el("div", {style: "flex:1;min-width:0"},
+          isNaN(finJ) ? null : fila(el("span", {class: "sub", texto: "Acaba"}), el("b", {texto: hhmm(new Date(finJ))})),
+          fila(el("span", {class: "sub", texto: "Usado hoy"}), el("b", {texto: `${hms(usado)} / ${hms(limite)}`})),
+          fila(el("span", {class: "sub", texto: "Bloque"}), el("b", {texto: `${j.bloque_min} min · ${j.coste_bloque} cr.`})),
+          fila(el("span", {class: "sub", texto: "Tienda"}), chip(j.tienda_abierta ? "abierta" : "cerrada", j.tienda_abierta ? "ok" : "rojo"))))));
+  }
+  s.append(...monedasNodos());
+  if (n){
+    const req = x => n.requisitos.includes(x);
+    const obj = (x, nombre) => el("div", {style: "display:flex;gap:8px;align-items:center;justify-content:space-between"}, el("span", {class: "sub", texto: nombre}),
+      chip(req(x) ? (n[x] ? "hecho" : "pendiente") : "descanso", req(x) && n[x] ? "ok" : ""));
+    s.append(el("div", {class: "rejilla2"},
+      el("div", {class: "tarjeta"}, el("span", {class: "etq", texto: "Nivel"}), el("div", {class: "num", style: "font-size:20px", texto: n.nombre}), barra(n.porcentaje)),
+      el("div", {class: "tarjeta"}, el("span", {class: "etq", texto: "Objetivos"}), el("div", {style: "display:flex;flex-direction:column;gap:6px"}, obj("anki", "Anki"), obj("strava", "Strava")))));
+  }
+  if (datos.tareas){
+    const hechas = datos.tareas.filter(t => t.hecha).length;
+    const filas = datos.tareas.map(t => el("div", {class: "fila tarea" + (t.hecha ? " hecha" : "")},
+      el("div", {class: "marca-t"}, t.hecha ? sv("svg", {width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true"}, sv("path", {d: "M2.5 7.5 5.500 10.500 11.500 3.500", fill: "none", stroke: "#0A1424", "stroke-width": 2})) : null),
+      el("div", {class: "nombre"}, el("span", {class: "tn", texto: t.nombre}), el("div", {class: "sub", texto: t.estudio ? `Estudio · ${t.minutos} min` : (t.manual ? "Manual" : "Automática") + (t.recompensa ? ` · ${t.recompensa} cr.` : "")})),
+      (t.manual && !t.hecha) ? el("button", {class: "boton dorado mini", onclick: ev => tachar(t, ev.currentTarget)}, "Tachar") : null));
+    s.append(...retosNodos(), ...plazosNodos());
+    const nuevas = tareasNuevas();
+    s.append(el("div", {class: "tarjeta"}, el("div", {class: "cab-t"}, el("span", {class: "etq", texto: `Tareas de hoy · ${hechas}/${datos.tareas.length}`}),
+        el("button", {class: "mas", "aria-label": "Nueva tarea", onclick: abrirHojaTarea}, "+")),
+      filas.length || nuevas.length ? [...filas, ...nuevas] : el("p", {class: "vacio", texto: "Hoy no hay tareas."})));
+  }
+}
+function pintarEstudio(){
+  pintarEstudioDia();
+  $("t-estudio").append(...semanaNodos());
+}
+function pintarEstudioDia(){
+  const s = $("t-estudio"); s.replaceChildren(...pomoNodos()); const e = datos && datos.estudio;
+  if (!e) { s.append(tarjeta("Estudio de hoy", el("p", {class: "vacio", texto: "Sin datos de Pomodoro."}))); return; }
+  if (!e.hay){ s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Estudio de hoy"}), el("div", {class: "num", style: "font-size:44px", texto: "0"}), el("p", {class: "sub", texto: "No estudiaste todavía. Este registro se guarda igualmente."}))); return; }
+  s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Estudio de hoy"}),
+    el("div", {class: "num oro", style: "font-size:44px;line-height:1.1", texto: e.estudio}),
+    el("p", {class: "sub", texto: `${e.pomodoros} pomodoros · de ${e.inicio} a ${e.fin}`}),
+    fila(el("span", {texto: "Descansos"}), chip(e.exceso > 2 ? `+${e.exceso} min` : "en su sitio", e.clase || "ok")),
+    fila(el("span", {class: "sub", texto: "Real / previsto"}), el("span", {texto: `${e.descanso_real} / ${e.descanso_previsto} min`}))));
+  s.append(tarjeta("Pomodoros", e.filas.map(f => fila(el("span", {texto: `${f.n}. ${f.inicio}–${f.fin}`}), el("span", {class: "sub", texto: `${f.min} min`}), "")).map((x, i) => { x.append(chip(e.filas[i].resultado, e.filas[i].clase)); return x; })));
+}
+function pintarDiario(){
+  const s = $("p-diario"); s.replaceChildren(paginaTitulo("Diario"));
+  const aud = (datos && datos.auditorias) || [], ent = datos && datos.diario && datos.diario.entradas || [];
+  const campo = (et, tx) => tx ? [el("div", {class: "etq", style: "margin-top:10px", texto: et}), el("div", {class: "texto", texto: tx})] : [];
+  s.append(el("p", {class: "sub", style: "padding:8px 0", texto: "Solo lectura: se escribe en el PC."}));
+  for (const a of aud) s.append(tarjeta(`Auditoría ${a.inicio} → ${a.fin}`, campo("Qué funcionó", a.funciono), campo("Qué cambiar", a.cambiar), campo("Objetivos", a.objetivos)));
+  if (!ent.length) s.append(tarjeta("Diario", el("p", {class: "vacio", texto: "Aún no hay entradas."})));
+  for (const e of ent) s.append(tarjeta(e.titulo, el("span", {class: "sub", texto: `${e.fecha}${e.animo ? ` · ánimo ${e.animo}/5` : ""}${e.energia ? ` · energía ${e.energia}/5` : ""}`}),
+    campo("Logros", e.logros), campo("Obstáculos", e.obstaculos), campo("Misión de mañana", e.manana)));
+}
+
+/* ---------- páginas del panel lateral ---------- */
+function pintarAjustes(){
+  const s = $("p-ajustes"); s.replaceChildren(paginaTitulo("Ajustes"));
+  const sal = ui.confirmarSalir
+    ? el("div", {}, el("p", {class: "sub", style: "margin-bottom:10px", texto: "Se borrará la sesión y la clave de este iPhone. Para volver a entrar necesitarás tu contraseña y tu frase."}),
+        el("div", {style: "display:flex;gap:10px"}, el("button", {class: "boton", style: "flex:1", onclick: () => { ui.confirmarSalir = false; pintarAjustes(); }}, "Cancelar"),
+          el("button", {class: "boton dorado", style: "flex:1", id: "b-salir-ok", onclick: cerrarSesion}, "Cerrar sesión")))
+    : el("button", {class: "boton", id: "b-salir", onclick: () => { ui.confirmarSalir = true; pintarAjustes(); }}, "Cerrar sesión en este iPhone");
+  s.append(
+    tarjeta("Cuenta", fila(el("span", {class: "sub", texto: "Correo"}), el("span", {style: "overflow-wrap:anywhere;text-align:right", texto: cfg ? cfg.c : "—"})),
+      fila(el("span", {class: "sub", texto: "Foto del PC"}), el("span", {texto: datos ? hace(datos.creado) : "—"})),
+      fila(el("span", {class: "sub", texto: "Se refresca"}), el("span", {texto: "cada 20 s"})),
+      el("button", {class: "boton mini", id: "b-refrescar", style: "margin-top:12px", onclick: () => { avisar("Actualizando…"); cargar(); }}, "Actualizar ahora"),
+      fila(el("span", {class: "sub", texto: "Versión de la app"}), el("span", {texto: VERSION_APP}))),
+    tarjeta("Sonido y animaciones", ...[["sonido", "Sonido", "Suena al celebrar (el interruptor de silencio del iPhone lo apaga)"], ["anim", "Animaciones", "Celebraciones al subir de nivel, completar el día…"], ["descanso", "Cronómetro de descanso", "Arranca al marcar una serie"]].map(([k, t, d]) =>
+      el("label", {class: "pref", style: "color:var(--texto);font-size:16px"}, el("span", {}, t, el("div", {class: "sub", texto: d})), el("input", {type: "checkbox", id: "pf-" + k, checked: pref(k) ? "" : null, style: "width:22px;margin:0", onchange: ev => { ponerPref(k, ev.target.checked); if (k === "sonido" && ev.target.checked) { desbloquearAudio(); setTimeout(() => sonar("fin"), 50); } }})))),
+    tarjeta("Probar animaciones", el("p", {class: "sub", texto: "Toca una para ver cómo queda y comprobar el sonido. Si no oyes nada: sube el volumen, quita el modo silencio del iPhone y activa «Sonido» arriba."}),
+      el("div", {class: "filtros", style: "flex-wrap:wrap"}, PRUEBAS_ANIM.map(([k, t, d]) => el("button", {id: "pr-" + k, onclick: () => { desbloquearAudio(); celebrar(k, d, true); }}, t)))),
+    tarjeta("Avisos", el("p", {class: "sub", texto: "Los avisos llegan con la app ntfy. Cuáles recibes, y a qué hora, se elige en Guardian (PC): Ajustes → Perfil → iPhone…"})),
+    tarjeta("Sesión", sal));
+}
+function cerrarSesion(){ for (const k of ["g_sesion","g_ultimo"]) LS.quitar(k); sesion = null; clave = null; datos = null; ui.confirmarSalir = false; vista("v-login"); }
+
+function estrellas(n){ return "★".repeat(n) + "☆".repeat(5 - n); }
+/* ---------- libros (estantería) ---------- */
+function pintarLibros(){
+  const s = $("p-libros"); s.replaceChildren(paginaTitulo("Libros leídos")); const l = datos && datos.libros;
+  if (!l) { s.append(sinDatos("libros")); return; }
+  if (l.anios.length) s.append(el("div", {class: "rejilla2"}, l.anios.slice(0, 4).map(a => el("div", {class: "tarjeta"}, el("span", {class: "etq", texto: a.anio}),
+    el("div", {class: "num oro", style: "font-size:28px;line-height:1.1", texto: `${a.libros} ${a.libros === 1 ? "libro" : "libros"}`}), el("div", {class: "sub", texto: `${a.paginas.toLocaleString("es-ES")} páginas`})))));
+  const lomo = b => el("button", {class: "libro", "aria-label": `${b.t}, ${b.a || "autor desconocido"}`, onclick: () => abrirFicha(b)}, portadaEl(b, "portada"), el("small", {texto: b.a || b.t}));
+  if (l.leyendo.length){
+    s.append(tarjeta("Leyendo ahora", el("div", {class: "estante"}, l.leyendo.map(lomo)), l.leyendo.map(b => el("div", {class: "fila", style: "display:block"}, fila(el("b", {texto: b.t}), el("span", {class: "num oro", texto: b.pct + "%"})),
+      el("div", {class: "sub", texto: `${b.a || "Autor desconocido"} · pág. ${b.act} de ${b.p}`}), barra(b.pct, true)))));
+  }
+  if (!l.leidos.length) { s.append(tarjeta(null, el("p", {class: "vacio", texto: "Todavía no hay libros terminados."}))); return; }
+  const porAnio = new Map();
+  for (const b of l.leidos){ const a = (b.f || "").slice(0, 4) || "Sin fecha"; if (!porAnio.has(a)) porAnio.set(a, []); porAnio.get(a).push(b); }
+  for (const [a, lista] of porAnio) s.append(tarjeta(`${a} · ${lista.length}`, el("div", {class: "estante"}, lista.map(lomo))));
+}
+
+const COLOR_MAPA = {p: "#4FAE7F", a: "#C9A84C", f: "#9B4A4A", c: "#6F8FB8", s: "#1B3558", u: "#12233D"};
+function pintarEstadisticas(){
+  const s = $("p-estadisticas"); s.replaceChildren(paginaTitulo("Estadísticas")); const e = datos && datos.estadisticas;
+  if (!e) { s.append(sinDatos("estadísticas")); return; }
+  s.append(el("div", {class: "rejilla2"},
+    el("div", {class: "tarjeta"}, el("span", {class: "etq", texto: "Racha actual"}), el("div", {class: "num oro", style: "font-size:34px;line-height:1.1", texto: `${e.racha} d`}), el("div", {class: "sub", texto: `máxima ${e.racha_max} d`})),
+    el("div", {class: "tarjeta"}, el("span", {class: "etq", texto: `Perfectos ${e.anio}`}), el("div", {class: "num", style: "font-size:34px;line-height:1.1", texto: String(e.perfectos)}), el("div", {class: "sub", texto: `de ${e.con_datos} días cerrados`}))));
+  const inicio = (new Date(e.anio, 0, 1).getDay() + 6) % 7, cols = Math.ceil((inicio + e.mapa.length) / 7), T = 7;
+  const g = sv("svg", {class: "graf", viewBox: `0 0 ${cols * T} ${7 * T}`, role: "img", "aria-label": "Mapa de días perfectos del año"});
+  for (let i = 0; i < e.mapa.length; i++){ const k = i + inicio; g.append(sv("rect", {x: Math.floor(k / 7) * T, y: (k % 7) * T, width: T - 1.2, height: T - 1.2, rx: 1, fill: COLOR_MAPA[e.mapa[i]] || COLOR_MAPA.s})); }
+  const leyenda = [["p", "perfecto"], ["a", "parcial"], ["f", "fallado"], ["s", "sin datos"]].map(([k, t]) => el("span", {class: "sub", style: "display:inline-flex;align-items:center;gap:5px;margin-right:12px"},
+    el("i", {style: `width:10px;height:10px;border-radius:2px;background:${COLOR_MAPA[k]};display:inline-block`}), t));
+  s.append(tarjeta(`Mapa de ${e.anio}`, g, el("div", {style: "margin-top:10px"}, leyenda)));
+  const max = Math.max(60, ...e.estudio14.map(x => x.m)), W = 14 * 22, H = 90;
+  const barras = sv("svg", {class: "graf", viewBox: `0 0 ${W} ${H + 16}`, role: "img", "aria-label": "Minutos de estudio de los últimos 14 días"});
+  e.estudio14.forEach((x, i) => {
+    const h = Math.round(x.m / max * H);
+    barras.append(sv("rect", {x: i * 22 + 3, y: H - h, width: 16, height: Math.max(h, 1), fill: x.m ? "#C9A84C" : "#1B3558"}));
+    barras.append(Object.assign(sv("text", {x: i * 22 + 11, y: H + 12, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 8}), {textContent: String(Number(x.f.slice(8)))}));
+  });
+  const total = e.estudio14.reduce((a, x) => a + x.m, 0);
+  s.append(tarjeta("Estudio · últimos 14 días", barras, el("p", {class: "sub", style: "margin-top:8px", texto: `Total ${hms(total * 60)} · media ${Math.round(total / 14)} min al día`})));
+  const t = datos.temario, l = datos.libros;
+  if (t || l) s.append(el("div", {class: "rejilla2"},
+    t ? el("div", {class: "tarjeta"}, el("span", {class: "etq", texto: "Temario"}), el("div", {class: "num", style: "font-size:30px;line-height:1.1", texto: `${t.pct}%`}), el("div", {class: "sub", texto: `${t.estudiados} de ${t.total} temas`}), barra(t.pct, true)) : null,
+    l ? el("div", {class: "tarjeta"}, el("span", {class: "etq", texto: "Libros"}), el("div", {class: "num", style: "font-size:30px;line-height:1.1", texto: String(l.leidos.length)}), el("div", {class: "sub", texto: "terminados"})) : null));
+}
+
+function pintarPase(){
+  const s = $("p-pase"); s.replaceChildren(paginaTitulo("Pase de batalla")); const p = datos && datos.pase;
+  if (!p) { s.append(sinDatos("pase de batalla")); return; }
+  s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Nivel actual"}),
+    el("div", {class: "fila", style: "align-items:baseline"}, el("div", {class: "num", style: "font-size:36px;line-height:1.1", texto: String(p.nivel)}), el("b", {class: "oro", style: "text-align:right", texto: `${p.rango} ${p.romano}`})),
+    barra(p.pct, true), el("p", {class: "sub", style: "margin-top:8px", texto: p.texto_xp}), el("p", {class: "sub", texto: p.ritmo})));
+  if (p.proxima) s.append(tarjeta("Próxima recompensa", el("div", {style: "font-weight:600;overflow-wrap:anywhere", texto: p.proxima.titulo}), el("div", {class: "sub", texto: p.proxima.faltan}), p.proxima.fecha ? el("div", {class: "sub", texto: p.proxima.fecha}) : null));
+  if (p.hitos.length) s.append(tarjeta("Hitos", p.hitos.map(([a, b]) => fila(el("span", {texto: a}), el("span", {class: "sub", texto: b})))));
+  const idx = Math.max(0, p.rangos.findIndex(r => r.actual) - 1), lista = ui.rangos ? p.rangos : p.rangos.slice(idx, idx + 8);
+  s.append(tarjeta("Rangos", lista.map(r => fila(el("span", {style: r.actual ? "color:#C9A84C;font-weight:600" : (r.pasado ? "color:#8EA0BA" : "")}, `${r.n}. ${r.nombre}`),
+    el("span", {class: "sub", texto: `niv. ${r.desde}–${r.hasta}`}), "")),
+    el("button", {class: "boton mini", style: "margin-top:10px", onclick: () => { ui.rangos = !ui.rangos; pintarPase(); }}, ui.rangos ? "Ver menos" : "Ver los 26 rangos")));
+  const tipo = e => e === "POR CANJEAR" ? "oro" : (e === "CANJEADA" ? "ok" : "");
+  if (p.premios.length) s.append(tarjeta("Recompensas por nivel", el("p", {class: "sub", style: "margin-bottom:6px", texto: p.resumen}), p.premios.map(x => el("div", {class: "fila", style: "align-items:flex-start"},
+    el("div", {style: "min-width:0"}, el("div", {style: "overflow-wrap:anywhere", texto: x.titulo}), el("div", {class: "sub", texto: x.cuando})), chip(x.estado.toLowerCase(), tipo(x.estado))))));
+  if (p.metas.length) s.append(tarjeta("Metas", p.metas.map(m => el("div", {class: "fila", style: "display:block"}, fila(el("b", {style: "overflow-wrap:anywhere", texto: m.titulo}), chip(m.estado.toLowerCase(), tipo(m.estado))),
+    el("div", {class: "sub", texto: `${m.req} · ${m.prog}`}), barra(m.pct, m.dorada)))));
+  s.append(el("p", {class: "sub", style: "padding:6px 2px", texto: "Las recompensas se canjean en Guardian, en el PC."}));
+}
+
+function pintarCalendario(){
+  const s = $("p-calendario"); s.replaceChildren(paginaTitulo("Calendario")); const c = datos && datos.calendario;
+  if (!c) { s.append(sinDatos("calendario")); return; }
+  const m = c.meses[Math.max(0, Math.min(c.meses.length - 1, ui.mes))], hoy = datos.hoy;
+  const porDia = new Map();
+  for (const ev of m.eventos){
+    const fin = ev.fin && ev.fin > ev.fecha ? ev.fin : ev.fecha;
+    for (let d = new Date(ev.fecha + "T12:00:00"), n = 0; n < 62; d.setDate(d.getDate() + 1), n++){
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      if (iso > fin) break;
+      if (!porDia.has(iso)) porDia.set(iso, []); porDia.get(iso).push(ev);
+    }
+  }
+  const primero = (new Date(m.y, m.m - 1, 1).getDay() + 6) % 7, dias = new Date(m.y, m.m, 0).getDate();
+  const iso = d => `${m.y}-${String(m.m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  if (!ui.dia || !ui.dia.startsWith(`${m.y}-${String(m.m).padStart(2, "0")}`)) ui.dia = hoy.startsWith(`${m.y}-${String(m.m).padStart(2, "0")}`) ? hoy : iso(1);
+  const celdas = DIAS_SEM.map(d => el("div", {class: "dsem", texto: d}));
+  for (let i = 0; i < primero; i++) celdas.push(el("button", {class: "vacio-d", tabindex: "-1", "aria-hidden": "true"}));
+  for (let d = 1; d <= dias; d++){
+    const f = iso(d), evs = porDia.get(f) || [];
+    celdas.push(el("button", {class: (f === hoy ? "hoy " : "") + (f === ui.dia ? "sel" : ""), "aria-label": `${d} de ${MESES[m.m - 1]}${evs.length ? `, ${evs.length} eventos` : ""}`, onclick: () => { ui.dia = f; pintarCalendario(); }},
+      el("span", {texto: String(d)}), el("span", {class: "puntos"}, evs.slice(0, 3).map(e => el("i", {class: e.tipo === "cumpleanos" ? "c" : (e.tipo === "dia_libre" || e.tipo === "viaje" ? "l" : "")})))));
+  }
+  const nav = el("div", {class: "fila"}, el("button", {class: "icono-btn", "aria-label": "Mes anterior", disabled: ui.mes <= 0 ? "" : null, onclick: () => { ui.mes--; pintarCalendario(); }}, "‹"),
+    el("b", {style: "font-family:var(--cond);font-size:20px;letter-spacing:.08em;text-transform:uppercase", texto: `${MESES[m.m - 1]} ${m.y}`}),
+    el("button", {class: "icono-btn", "aria-label": "Mes siguiente", disabled: ui.mes >= c.meses.length - 1 ? "" : null, onclick: () => { ui.mes++; pintarCalendario(); }}, "›"));
+  s.append(tarjeta(null, nav, el("div", {class: "cal"}, celdas)));
+  const del = porDia.get(ui.dia) || [];
+  const nombreTipo = {evento: "Evento", cumpleanos: "Cumpleaños", dia_libre: "Día libre", viaje: "Viaje"};
+  s.append(tarjeta(fechaLarga(ui.dia), del.length ? del.map(e => el("div", {class: "fila", style: "align-items:flex-start"},
+    el("div", {style: "min-width:0"}, el("div", {style: "font-weight:500;overflow-wrap:anywhere", texto: e.titulo + (e.tipo === "cumpleanos" && e.anios ? ` (${e.anios})` : "")}),
+      el("div", {class: "sub", texto: (nombreTipo[e.tipo] || e.tipo) + (e.fin && e.fin > e.fecha ? ` · hasta ${fechaCorta(e.fin)}` : "")})), e.hora ? chip(e.hora, "oro") : null))
+    : el("p", {class: "vacio", texto: "Nada este día."})));
+  s.append(el("p", {class: "sub", style: "padding:6px 2px", texto: "Solo lectura: los eventos se crean en Guardian, en el PC."}));
+}
+
+const CATEGORIAS = {juridicas: "Jurídicas", sociales: "Sociales", tecnico: "Técnico-científicas"};
+function pintarTemario(){
+  const s = $("p-temario"); s.replaceChildren(paginaTitulo("Temario")); const t = datos && datos.temario;
+  if (!t) { s.append(sinDatos("temario")); return; }
+  s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Progreso"}),
+    el("div", {class: "fila", style: "align-items:baseline"}, el("div", {class: "num oro", style: "font-size:40px;line-height:1.1", texto: `${t.pct}%`}), el("span", {class: "sub", texto: `${t.estudiados} de ${t.total} temas · ${t.vueltas} vueltas`})), barra(t.pct, true)));
+  const pend = t.temas.filter(x => !x.est).length;
+  const filtros = [["pendientes", `Por estudiar · ${pend}`], ["estudiados", `Estudiados · ${t.estudiados}`], ["todos", "Todos"]];
+  s.append(el("div", {class: "filtros"}, filtros.map(([k, txt]) => el("button", {class: ui.filtro === k ? "activa" : "", onclick: () => { ui.filtro = k; pintarTemario(); }}, txt))));
+  const ver = t.temas.filter(x => ui.filtro === "todos" || (ui.filtro === "pendientes" ? !x.est : x.est));
+  if (!ver.length) { s.append(tarjeta(null, el("p", {class: "vacio", texto: ui.filtro === "pendientes" ? "¡No te queda ningún tema por estudiar!" : "Aún no hay temas en esta lista."}))); return; }
+  const grupos = new Map();
+  for (const x of ver){ if (!grupos.has(x.cat)) grupos.set(x.cat, []); grupos.get(x.cat).push(x); }
+  for (const [cat, lista] of grupos) s.append(tarjeta(`${CATEGORIAS[cat] || cat} · ${lista.length}`, lista.map(x => el("div", {class: "fila tarea" + (x.est ? " hecha" : "")},
+    el("div", {class: "marca-t"}, x.est ? sv("svg", {width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true"}, sv("path", {d: "M2.5 7.5 5.500 10.500 11.500 3.500", fill: "none", stroke: "#0A1424", "stroke-width": 2})) : null),
+    el("div", {class: "nombre"}, el("span", {class: "sub", texto: `Tema ${x.n} · `}), el("span", {class: "tn", texto: x.nombre})), x.v ? chip(`${x.v} ${x.v === 1 ? "vuelta" : "vueltas"}`, "oro") : null))));
+  s.append(el("p", {class: "sub", style: "padding:6px 2px", texto: "Solo lectura: los temas se marcan en Guardian, en el PC."}));
+}
+
+const PINTORES = {hoy: pintarHoy, estudio: pintarEstudio, habitos: pintarHabitos, notas: pintarNotas, fisicas: () => { if (fis.vista === "inicio" || !fis.ses && fis.vista !== "marca") pintarFisicas(); }, diario: pintarDiario, ajustes: pintarAjustes, libros: pintarLibros, estadisticas: pintarEstadisticas, pase: pintarPase, calendario: pintarCalendario, temario: pintarTemario};
+const PESTANAS = ["hoy", "estudio", "habitos", "fisicas"];
+function prefijo(k){ return PESTANAS.includes(k) ? "t-" : "p-"; }
+function pintar(){
+  const foco = document.activeElement && (document.activeElement.tagName === "INPUT" || document.activeElement.isContentEditable) ? document.activeElement : null;
+  for (const k of Object.keys(PINTORES)) { if (foco && $(prefijo(k) + k).contains(foco)) continue; try { PINTORES[k](); } catch(e){ const s = $(prefijo(k) + k); s.replaceChildren(tarjeta(null, el("p", {class: "vacio", texto: "No se pudo pintar esta sección."}))); } }
+  pintarCabecera();
+}
+function pintarCabecera(){
+  $("actualizado").textContent = datos ? "Actualizado " + hace(datos.creado) : "Sin datos todavía";
+  const r = datos && datos.nivel ? datos.nivel.racha : null;
+  $("chip-racha").hidden = r == null; if (r != null) $("chip-racha").textContent = `RACHA ${r}`;
+}
+function ir(k){
+  actual = k;
+  for (const x of Object.keys(PINTORES)) $(prefijo(x) + x).hidden = x !== k;
+  for (const b of $("nav").children) b.classList.toggle("activa", b.dataset.t === k);
+  construirPanel(); cerrarPanel(); window.scrollTo(0, 0);
+}
+
+/* ---------- panel lateral ---------- */
+let focoPrevio = null;
+function construirPanel(){
+  $("lista-panel").replaceChildren(...MENU.map(([k, t, d]) => el("button", {class: "item" + (actual === k ? " activa" : ""), "data-p": k, onclick: () => ir(k)},
+    icono(k), el("span", {}, el("span", {class: "t", texto: t}), el("span", {class: "d", texto: d})))));
+  $("pie-panel").textContent = `App ${VERSION_APP}` + (datos ? ` · PC ${hace(datos.creado)}` : "");
+}
+function abrirPanel(){
+  focoPrevio = document.activeElement; construirPanel();
+  $("panel").classList.add("abierto"); $("velo").classList.add("abierto"); document.body.classList.add("panel-abierto"); $("panel").setAttribute("aria-hidden", "false");
+  setTimeout(() => { const p = $("lista-panel").querySelector(".item"); if (p) p.focus(); }, 60);
+}
+function cerrarPanel(){
+  $("panel").classList.remove("abierto"); $("velo").classList.remove("abierto"); document.body.classList.remove("panel-abierto"); $("panel").setAttribute("aria-hidden", "true");
+  if (focoPrevio && focoPrevio.focus) { try { focoPrevio.focus(); } catch(e){} } focoPrevio = null;
+}
+
+/* ---------- datos ---------- */
+async function cargar(){
+  if (ocupado || enPeticion) return; ocupado = true;
+  try {
+    const filas = await api("/rest/v1/movil_estado?select=datos,actualizado");
+    if (!filas || !filas.length) { avisar("El PC todavía no ha publicado nada. Abre Guardian en el PC y activa «iPhone…».", true); return; }
+    const d = await descifrar(filas[0].datos); const previo = datos; datos = d; LS.poner("g_ultimo", filas[0].datos); avisar(""); pintar(); construirPanel(); revisarCelebraciones(previo, d); enviarCola();
+  } catch(e){
+    const guardado = LS.leer("g_ultimo");
+    if (guardado && clave && !datos){ try { datos = await descifrar(guardado); pintar(); } catch(_){} }
+    avisar(e.message + (datos ? " Mostrando lo último que se vio." : ""), true);
+    if (/volver a entrar|caducó/.test(e.message)) vista("v-login");
+  } finally { ocupado = false; }
+}
+async function tachar(t, boton){
+  enPeticion = true; boton.disabled = true; boton.textContent = "Pidiendo…";
+  try {
+    const r = await api("/rest/v1/movil_peticiones", {method: "POST", headers: {Prefer: "return=representation"}, body: JSON.stringify({tipo: "tachar", tarea: t.id})});
+    const id = r[0].id; avisar("Pedido al PC; esperando… (puede tardar hasta 30 s)");
+    for (let i = 0; i < 30; i++){
+      await new Promise(f => setTimeout(f, 2500));
+      const x = await api(`/rest/v1/movil_peticiones?id=eq.${id}&select=estado,resultado`);
+      if (x && x[0] && x[0].estado !== "pendiente"){
+        if (x[0].estado === "hecha") await animarTachado(boton, t);
+        enPeticion = false; await cargar();
+        avisar(x[0].estado === "hecha" ? `«${t.nombre}» tachada.` : x[0].resultado || "El PC la rechazó.", x[0].estado !== "hecha");
+        return;
+      }
+    }
+    avisar("El PC no respondió (¿está apagado o Guardian cerrado?). Se aplicará si se enciende en 15 minutos.", true);
+  } catch(e){ avisar(e.message, true); }
+  enPeticion = false; boton.disabled = false; boton.textContent = "Tachar";
+}
+
+/* ---------- preferencias, almacén local y cola de envío ---------- */
+const PREF_DEF = {sonido: true, anim: true, descanso: true};
+function pref(k){ const p = LS.leer("g_pref") || {}; return k in p ? !!p[k] : PREF_DEF[k]; }
+function ponerPref(k, v){ const p = LS.leer("g_pref") || {}; p[k] = !!v; LS.poner("g_pref", p); }
+const memKV = new Map();
+function idb(){
+  if (!idb.p) idb.p = new Promise((ok, mal) => { try { const r = indexedDB.open("guardian-movil", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv");
+    r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); } catch(e){ mal(e); } });
+  return idb.p;
+}
+async function kvGet(k){
+  try { const d = await idb(); return await new Promise((ok, mal) => { const q = d.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => ok(q.result); q.onerror = () => mal(q.error); }); }
+  catch(e){ return memKV.get(k); }
+}
+async function kvPut(k, v){
+  memKV.set(k, v);
+  try { const d = await idb(); await new Promise((ok, mal) => { const t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = ok; t.onerror = () => mal(t.error); }); } catch(e){}
+}
+function uuid(){
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const a = crypto.getRandomValues(new Uint8Array(16)); a[6] = a[6] & 15 | 64; a[8] = a[8] & 63 | 128;
+  const h = [...a].map(x => x.toString(16).padStart(2, "0")).join(""); return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
+}
+async function cifrar(obj){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({name: "AES-GCM", iv}, clave, new TextEncoder().encode(JSON.stringify(obj))));
+  return {v: 1, n: b64txt(iv), c: b64txt(ct)};
+}
+function hoyLocal(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+
+/* Lo que se apunta (entrenos y marcas) se guarda primero en ESTE iPhone y se envía cuando hay internet. El PC lo aplica cuando
+   está abierto; hasta entonces se ve como «pendiente». Cada envío lleva una clave única: si se repite no se duplica. */
+const COLA = {leer(){ return LS.leer("g_cola") || []; }, guardar(l){ LS.poner("g_cola", l); }};
+let enviando = false;
+function encolar(tipo, dat, resumen){
+  const l = COLA.leer(); l.push({clave: uuid(), tipo, datos: dat, resumen, t: Date.now(), estado: "local"}); COLA.guardar(l);
+  enviarCola();
+}
+async function enviarCola(){
+  if (enviando || !clave || !sesion || !cfg) return; enviando = true;
+  try {
+    const l = COLA.leer();
+    for (const x of l){
+      if (x.estado !== "local") continue;
+      try {
+        await api("/rest/v1/movil_peticiones", {method: "POST", headers: {Prefer: "return=minimal"}, body: JSON.stringify({tipo: x.tipo, clave: x.clave, datos: JSON.stringify(await cifrar(x.datos))})});
+        x.estado = "enviada";
+      } catch(e){
+        if (e.status === 409) x.estado = "enviada";                                          // ya estaba enviada
+        else if (e.status && e.status >= 400 && e.status < 500 && e.status !== 401 && e.status !== 408 && e.status !== 429){ x.estado = "error"; x.resultado = e.message; }
+        else break;                                                                          // sin conexión: se reintenta luego
+      }
+      COLA.guardar(l);
+    }
+    await estadoCola();
+  } finally { enviando = false; refrescarFisicas(); if (!$("t-estudio").hidden) pintarEstudio(); if (!$("t-hoy").hidden) pintarHoy(); if (!$("p-notas").hidden && notasUI.abierta == null) pintarNotas(); if (!$("t-habitos").hidden && !(document.activeElement && $("t-habitos").contains(document.activeElement) && document.activeElement.tagName === "INPUT")) pintarHabitos(); }
+}
+async function estadoCola(){
+  const l = COLA.leer(), pend = l.filter(x => x.estado === "enviada");
+  const ahora = Date.now(), vivas = l.filter(x => !(x.estado === "hecha" && ahora - (x.fin || x.t) > 2 * 86400000));
+  if (pend.length){
+    try {
+      const r = await api(`/rest/v1/movil_peticiones?clave=in.(${pend.map(x => x.clave).join(",")})&select=clave,estado,resultado`);
+      for (const f of r || []){ const x = vivas.find(y => y.clave === f.clave); if (x && f.estado !== "pendiente"){ x.estado = f.estado; x.resultado = f.resultado || ""; x.fin = ahora; } }
+    } catch(e){}
+  }
+  COLA.guardar(vivas);
+}
+function estadoDe(x){
+  return ({local: ["pendiente de enviar", "oro"], enviada: ["enviado · esperando al PC", ""], hecha: ["anotado en el PC", "ok"],
+    rechazada: ["rechazado por el PC", "rojo"], caducada: ["caducó", "rojo"], error: ["no se pudo enviar", "rojo"]})[x.estado] || [x.estado, ""];
+}
+
+/* ---------- v0.85.0: bloc de notas (el formato del PC: Markdown con **negrita**, *cursiva*, ~~tachado~~, <u>subrayado</u>, listas y casillas) ---------- */
+const COLOR_NOTA = {rojo: "#C8434A", naranja: "#D9822B", amarillo: "#B8921F", verde: "#2E8B57", azul: "#2F6DB5", morado: "#7B4BB0", rosa: "#C2477F", gris: "#5B6578"};
+const MARCA_RICA = "<!--gmd-->\n";
+const notasUI = {abierta: null, borrador: null};
+const RE_INLINE = /\\([\\`*_{}\[\]()#+\-.!~<>|])|\*\*(.+?)\*\*|__(.+?)__|~~(.+?)~~|<u>(.+?)<\/u>|(^|[^\w*])\*(?![\s*])(.+?)(?<![\s*])\*(?![\w*])/g;
+function mdLinea(l){
+  // Una línea de Markdown a nodos (sin construir HTML con texto): negrita, cursiva, tachado, subrayado y escapes.
+  const nodos = []; let ultimo = 0, m; const re = new RegExp(RE_INLINE.source, "g");
+  while ((m = re.exec(l))){
+    let inicio = m.index;
+    if (m[7] !== undefined){ inicio += m[6].length; }
+    if (inicio > ultimo) nodos.push(document.createTextNode(l.slice(ultimo, inicio)));
+    if (m[1] !== undefined) nodos.push(document.createTextNode(m[1]));
+    else if (m[2] !== undefined || m[3] !== undefined) nodos.push(el("b", {}, mdLinea(m[2] !== undefined ? m[2] : m[3])));
+    else if (m[4] !== undefined) nodos.push(el("s", {}, mdLinea(m[4])));
+    else if (m[5] !== undefined) nodos.push(el("u", {}, mdLinea(m[5])));
+    else nodos.push(el("i", {}, mdLinea(m[7])));
+    ultimo = re.lastIndex;
+  }
+  if (ultimo < l.length) nodos.push(document.createTextNode(l.slice(ultimo)));
+  return nodos;
+}
+function mdANodos(texto){
+  texto = String(texto || "");
+  const frag = document.createDocumentFragment(), linea = nodos => nodos.length ? nodos : [el("br", {})];
+  if (!texto.startsWith(MARCA_RICA)) { for (const l of texto.split("\n")) frag.append(el("p", {}, linea(l ? [document.createTextNode(l)] : []))); return frag; }
+  let lista = null;
+  const abrir = (tag, clase) => { if (!lista || lista.tagName !== tag.toUpperCase() || (lista.className || "") !== clase){ lista = el(tag, clase ? {class: clase} : {}); frag.append(lista); } return lista; };
+  for (const l of texto.slice(MARCA_RICA.length).split("\n")){
+    let m;
+    if ((m = l.match(/^\s*[-*+]\s+\[( |x|X)\]\s+(.*)$/))) abrir("ul", "casilla").append(el("li", m[1] !== " " ? {class: "hecha"} : {}, linea(mdLinea(m[2]))));
+    else if ((m = l.match(/^\s*[-*+]\s+(.*)$/))) abrir("ul", "").append(el("li", {}, linea(mdLinea(m[1]))));
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)$/))) abrir("ol", "").append(el("li", {}, linea(mdLinea(m[1]))));
+    else { lista = null; const h = l.match(/^\s{0,3}#{1,6}\s+(.*)$/); if (h) frag.append(el("p", {}, el("b", {}, mdLinea(h[1])))); else if (l.trim()) frag.append(el("p", {}, mdLinea(l))); }
+  }
+  if (!frag.childNodes.length) frag.append(el("p", {}, el("br", {})));
+  return frag;
+}
+function escMd(t){ return t.replace(/([\\*_~`<>\[\]#])/g, "\\$1"); }
+function htmlAMd(raiz){
+  const lineas = [];
+  const enLinea = nodo => {
+    let t = "";
+    for (const n of nodo.childNodes){
+      if (n.nodeType === 3) t += escMd(n.textContent.replace(/\u00a0/g, " "));
+      else if (n.nodeType === 1){
+        const tag = n.tagName, dentro = enLinea(n);
+        if (tag === "BR") t += "\n";
+        else if (!dentro.trim()) t += dentro;
+        else if (tag === "B" || tag === "STRONG" || /bold|[6-9]00/.test(n.style.fontWeight)) t += `**${dentro}**`;
+        else if (tag === "I" || tag === "EM" || n.style.fontStyle === "italic") t += `*${dentro}*`;
+        else if (tag === "S" || tag === "STRIKE" || tag === "DEL" || /line-through/.test(n.style.textDecoration)) t += `~~${dentro}~~`;
+        else if (tag === "U") t += `<u>${dentro}</u>`;
+        else t += dentro;
+      }
+    }
+    return t;
+  };
+  const bloque = nodo => {
+    for (const n of nodo.childNodes){
+      if (n.nodeType === 3){ if (n.textContent.trim()) lineas.push(escMd(n.textContent)); continue; }
+      if (n.nodeType !== 1) continue;
+      if (n.tagName === "UL" || n.tagName === "OL"){
+        let i = 1; const casilla = n.classList.contains("casilla");
+        for (const li of n.children){ if (li.tagName !== "LI") continue;
+          const txt = enLinea(li).replace(/\n+/g, " ").trim();
+          lineas.push(casilla ? `- [${li.classList.contains("hecha") ? "x" : " "}] ${txt}` : n.tagName === "OL" ? `${i++}. ${txt}` : `- ${txt}`); }
+      } else if (/^(P|DIV|H[1-6]|BLOCKQUOTE)$/.test(n.tagName)){
+        if (n.querySelector("ul,ol,p,div")) bloque(n); else lineas.push(...enLinea(n).split("\n"));
+      } else lineas.push(...enLinea({childNodes: [n]}).split("\n"));
+    }
+  };
+  bloque(raiz);
+  const md = lineas.map(l => l.replace(/\s+$/, "")).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return md ? MARCA_RICA + md : "";
+}
+function notasVistas(){
+  const base = ((datos && datos.notas) || []).map(n => ({...n}));
+  for (const x of enCola("nota", vivaEnCola)){
+    const d = x.datos, n = base.find(y => y.id === d.ref || (y.u && y.u === d.ref));
+    if (d.op === "crear"){ if (!n) base.push({id: d.ref, u: d.ref, t: d.t, x: d.x, c: d.c, m: "", pend: true}); }
+    else if (d.op === "editar" && n) Object.assign(n, {t: d.t, x: d.x, c: d.c, pend: true});
+    else if (d.op === "borrar" && n) base.splice(base.indexOf(n), 1);
+  }
+  return base;
+}
+function pintarNotas(){
+  const s = $("p-notas"); s.replaceChildren();
+  const lista = notasVistas();
+  if (notasUI.abierta != null){
+    const b = notasUI.borrador && notasUI.borrador.id === notasUI.abierta ? notasUI.borrador : null;
+    const n = b || lista.find(x => x.id === notasUI.abierta || (x.u && x.u === notasUI.abierta));
+    if (n) { pintarEditorNota(s, n); return; }
+    notasUI.abierta = null;
+  }
+  s.append(el("div", {class: "cab-t", style: "margin:4px 0 12px"}, el("span", {class: "titulo-pag", style: "font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.08em", texto: "BLOC DE NOTAS"}),
+    el("button", {class: "mas", "aria-label": "Nota nueva", onclick: () => { const ref = uuid(); notasUI.borrador = {id: ref, u: ref, t: "", x: "", c: "azul", m: "", nueva: true}; notasUI.abierta = ref; pintarNotas(); }}, "+")));
+  if (!datos || !datos.notas) { s.append(sinDatos("notas")); return; }
+  if (!lista.length) { s.append(tarjeta(null, el("p", {class: "vacio", texto: "Sin notas."}))); return; }
+  s.append(el("div", {class: "bloc"}, lista.slice().reverse().map(n => {
+    const txt = el("div", {class: "txt"}, mdANodos(n.x));
+    return el("button", {class: "nota", style: `--c:${COLOR_NOTA[n.c] || COLOR_NOTA.azul}`, onclick: () => { notasUI.abierta = n.id; pintarNotas(); window.scrollTo(0, 0); }},
+      el("span", {class: "nt", texto: n.t || "Nota sin título"}), txt, n.pend ? el("span", {class: "pend", texto: "pendiente"}) : null);
+  })));
+}
+function encolarNota(op, ref, d){
+  // Varios cambios seguidos a una nota que aún no ha salido del iPhone se juntan en uno.
+  const l = COLA.leer(), previa = l.slice().reverse().find(x => x.tipo === "nota" && x.estado === "local" && x.datos.ref === ref);
+  if (previa && op !== "crear"){
+    if (op === "borrar" && previa.datos.op === "crear"){ COLA.guardar(l.filter(x => x !== previa)); return; }
+    Object.assign(previa.datos, d, {op: previa.datos.op === "crear" ? "crear" : op, cuando: Date.now()});
+    previa.resumen = `Nota · ${d.t || "sin título"}`; COLA.guardar(l); enviarCola(); return;
+  }
+  encolar("nota", {op, ref, t: d.t || "", x: d.x || "", c: d.c || "azul", cuando: Date.now()}, `Nota · ${d.t || "sin título"}`);
+}
+function pintarEditorNota(s, n){
+  const st = {c: n.c || "azul"};
+  const tit = el("input", {class: "tit-nota", value: n.t || "", placeholder: "Título", maxlength: "120", "aria-label": "Título"});
+  const ed = el("div", {class: "editor", id: "editor-nota", contenteditable: "true", style: `--c:${COLOR_NOTA[st.c]}`});
+  ed.append(mdANodos(n.x));
+  const cmd = c => { ed.focus(); document.execCommand(c, false, null); };
+  const casilla = () => {
+    ed.focus(); const sel = getSelection(); let u = sel.anchorNode;
+    while (u && u !== ed && u.nodeName !== "UL" && u.nodeName !== "OL") u = u.parentNode;
+    if (!u || u === ed) { document.execCommand("insertUnorderedList"); u = getSelection().anchorNode; while (u && u !== ed && u.nodeName !== "UL") u = u.parentNode; }
+    if (u && u.nodeName === "UL") u.classList.toggle("casilla");
+  };
+  ed.addEventListener("click", ev => { const li = ev.target.closest && ev.target.closest("ul.casilla > li"); if (li && ev.clientX - li.getBoundingClientRect().left < 24) li.classList.toggle("hecha"); });
+  const boton = (cont, etiqueta, f) => el("button", {"aria-label": etiqueta, onmousedown: ev => ev.preventDefault(), onclick: f}, cont);
+  const colores = el("div", {class: "colores"});
+  const pintarColores = () => colores.replaceChildren(...Object.entries(COLOR_NOTA).map(([k, v]) => el("button", {class: k === st.c ? "sel" : "", style: `background:${v}`, "aria-label": k,
+    onclick: () => { st.c = k; ed.style.setProperty("--c", v); pintarColores(); }})));
+  pintarColores();
+  const original = {t: n.t || "", x: n.x || "", c: n.c || "azul"};
+  const guardar = () => {
+    const d = {t: tit.value.trim(), x: htmlAMd(ed), c: st.c};
+    if (n.nueva) { if (d.t || d.x) encolarNota("crear", n.id, d); return; }           // una nota nueva vacía no se crea
+    if (d.t !== original.t || d.x !== original.x || d.c !== original.c) encolarNota("editar", n.id, d);
+  };
+  const salir = () => { guardar(); notasUI.abierta = null; notasUI.borrador = null; pintarNotas(); };
+  s.append(el("div", {class: "cab-t"}, el("button", {class: "icono-btn", "aria-label": "Volver", onclick: salir}, "‹"), el("span", {class: "sub", texto: n.m ? hace(n.m) : ""})), tit,
+    el("div", {class: "barra-t"}, boton(el("b", {}, "B"), "Negrita", () => cmd("bold")), boton(el("i", {}, "I"), "Cursiva", () => cmd("italic")), boton(el("s", {}, "S"), "Tachado", () => cmd("strikeThrough")),
+      boton("•", "Lista", () => cmd("insertUnorderedList")), boton("☐", "Casillas", casilla)),
+    ed, colores,
+    el("div", {class: "pie-nota"}, el("button", {class: "boton", style: "color:#F0A3A2;border-color:#7A3434", onclick: () => { if (!n.nueva) encolarNota("borrar", n.id, {}); notasUI.abierta = null; notasUI.borrador = null; pintarNotas(); }}, "Borrar"),
+      el("button", {class: "boton dorado", id: "b-guardar-nota", onclick: salir}, "Guardar")));
+}
+
+/* ---------- v0.83.0: monedas, retos, plazos, tareas nuevas, hábitos y semana ---------- */
+const enCola = (tipo, f) => COLA.leer().filter(x => x.tipo === tipo && (!f || f(x)));
+const vivaEnCola = x => x.estado === "local" || x.estado === "enviada";
+setInterval(() => {
+  for (const e of document.querySelectorAll("[data-fin]")){
+    const rest = (Number(e.dataset.fin) - Date.now()) / 1000;
+    e.textContent = mmss(Math.max(0, rest));
+    if (rest <= 0) { e.removeAttribute("data-fin"); }
+  }
+}, 1000);
+function monedasNodos(){
+  const m = datos && (datos.monedas || (datos.juego && {saldo: datos.juego.saldo, deuda: 0, multas_mes: (datos.plazos && datos.plazos.multas_mes) || 0, multas: []})); if (!m) return [];
+  const nodos = [tarjeta("Monedas",
+    fila(el("span", {class: "sub", texto: "Saldo"}), el("span", {class: "num " + (m.saldo < 0 ? "rojo-t" : "oro"), style: "font-size:24px;line-height:1", texto: String(m.saldo)})),
+    m.deuda ? fila(el("span", {class: "sub", texto: "Deuda"}), el("span", {class: "num rojo-t", style: "font-size:18px", texto: String(m.deuda)})) : null,
+    fila(el("span", {class: "sub", texto: `Multas de ${new Date().toLocaleDateString("es-ES", {month: "long"})}`}), el("span", {class: "num", style: "font-size:18px", texto: String(m.multas_mes)})))];
+  if (m.multas.length) nodos.push(tarjeta("Multas", m.multas.map(x => fila(el("div", {}, el("div", {texto: x.m}), el("div", {class: "sub", texto: fechaCorta(x.f)})), chip(`−${x.c}`, "rojo")))));
+  return nodos;
+}
+function retosNodos(){
+  const l = datos && datos.retos; if (!l || !l.length) return [];
+  const caja = el("div", {class: "tarjeta"});
+  l.forEach((r, i) => {
+    caja.append(el("div", {class: "cab-t", style: i ? "margin:16px 0 0" : ""}, el("span", {class: "etq", texto: r.periodo === "semana" ? "Reto semanal" : `Reto de ${r.rango}`}), chip(`quedan ${r.quedan} d`)));
+    for (const o of r.obj) caja.append(el("div", {class: "obj"}, el("div", {class: "fila", style: "border:0;margin:0;padding:0"}, el("span", {style: "font-size:14px;min-width:0", texto: o.t}), el("span", {class: "num", texto: `${o.a}/${o.m}`})),
+      el("div", {class: "barra" + (o.ok ? " ok" : " oro")}, el("i", {style: `width:${o.m ? Math.min(100, o.a / o.m * 100) : 0}%`}))));
+  });
+  return [caja];
+}
+function plazosNodos(){
+  const p = datos && datos.plazos; if (!p) return [];
+  const pedidos = new Set(enCola("plazo", vivaEnCola).map(x => x.datos.id));
+  const l = p.pendientes;
+  if (!l.length) return [];
+  return [tarjeta(`Plazos · ${l.length}`, l.map(x => fila(el("div", {style: "min-width:0"}, el("div", {texto: x.nombre}), el("div", {class: "sub" + (/venc/.test(x.quedan) ? " rojo-t" : ""), texto: x.quedan})),
+    pedidos.has(x.id) ? chip("pendiente", "oro") : el("button", {class: "boton mini", onclick: () => { encolar("plazo", {id: x.id}, `Plazo · ${x.nombre}`); pintarHoy(); }}, "Hecho"))))];
+}
+function tareasNuevas(){
+  const hoy = hoyLocal();
+  return enCola("tarea", x => vivaEnCola(x) || (x.estado === "hecha" && x.datos.d > hoy) || x.estado === "rechazada").map(x => el("div", {class: "fila tarea"},
+    el("div", {class: "marca-t pend"}), el("div", {class: "nombre"}, el("span", {class: "tn", texto: x.datos.n}), el("div", {class: "sub", texto: x.datos.d === hoy ? "Hoy" : fechaCorta(x.datos.d)})),
+    x.estado === "rechazada" ? chip("rechazada", "rojo") : chip(x.estado === "hecha" ? "en el PC" : "pendiente", x.estado === "hecha" ? "ok" : "oro")));
+}
+function abrirHojaTarea(){
+  cerrarHoja();
+  const st = {dia: "hoy"}, hoy = hoyLocal(), man = new Date(); man.setDate(man.getDate() + 1);
+  const manana = `${man.getFullYear()}-${String(man.getMonth() + 1).padStart(2, "0")}-${String(man.getDate()).padStart(2, "0")}`;
+  const nombre = el("input", {id: "t-nombre", maxlength: "80", autocomplete: "off", "aria-label": "Nueva tarea"});
+  const fecha = el("input", {type: "date", id: "t-fecha", min: hoy, value: manana, hidden: true, "aria-label": "Día"});
+  const dias = el("div", {class: "dias"});
+  const pintarDias = () => { dias.replaceChildren(...[["hoy", "Hoy"], ["manana", "Mañana"], ["otro", "Otro día"]].map(([k, t]) => el("button", {class: st.dia === k ? "sel" : "", onclick: () => { st.dia = k; fecha.hidden = k !== "otro"; pintarDias(); }}, t))); };
+  pintarDias();
+  const anadir = () => {
+    const n = nombre.value.trim(); if (!n) { nombre.focus(); return; }
+    const d = st.dia === "hoy" ? hoy : st.dia === "manana" ? manana : (fecha.value || manana);
+    encolar("tarea", {n, d}, n); cerrarHoja(); pintarHoy();
+  };
+  const caja = el("div", {class: "caja"}, el("div", {class: "asa"}), el("label", {for: "t-nombre", texto: "Nueva tarea"}), nombre,
+    el("label", {texto: "Día"}), dias, fecha, el("button", {class: "boton dorado", style: "width:100%", id: "b-anadir-tarea", onclick: anadir}, "Añadir"));
+  const h = el("div", {id: "hoja", role: "dialog", "aria-modal": "true", "aria-label": "Nueva tarea", onclick: ev => { if (ev.target.id === "hoja") cerrarHoja(); }}, caja);
+  document.body.append(h); nombre.focus();
+}
+function cerrarHoja(){ const h = $("hoja"); if (h) h.remove(); }
+function pintarHabitos(){
+  const s = $("t-habitos"); s.replaceChildren();
+  const m = datos && datos.meditacion;
+  if (m){
+    const hoy = hoyLocal();
+    const extra = enCola("meditacion", x => vivaEnCola(x) && new Date(x.datos.fin).toDateString() === new Date().toDateString()).reduce((a, x) => a + x.datos.min, 0);
+    const semana = m.semana.slice(); const di = (new Date().getDay() + 6) % 7; semana[di] += extra;
+    const max = Math.max(20, ...semana), letras = ["L", "M", "X", "J", "V", "S", "D"];
+    const g = sv("svg", {class: "graf", viewBox: "0 0 238 64", role: "img", "aria-label": "Minutos de meditación de esta semana"});
+    semana.forEach((v, i) => { const h = Math.round(v / max * 44); g.append(sv("rect", {x: i * 34 + 6, y: 48 - h, width: 22, height: Math.max(1, h), rx: 2, fill: v ? "#C9A84C" : "#1B3558"}));
+      g.append(Object.assign(sv("text", {x: i * 34 + 17, y: 62, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 10}), {textContent: letras[i]})); });
+    s.append(el("div", {class: "tarjeta heroe"}, el("div", {class: "cab-t"}, el("span", {class: "etq", texto: "Meditación"}), chip(`racha ${m.racha} d`, "oro")),
+      fila(el("span", {class: "sub", texto: "Hoy"}), el("span", {class: "num oro", style: "font-size:26px", texto: `${m.hoy + extra} min`}), "sin-borde"), g,
+      el("div", {class: "mins"}, [5, 10, 15, 20].map(n => el("button", {"aria-label": `Añadir ${n} minutos`, onclick: () => { encolar("meditacion", {min: n, fin: Date.now()}, `Meditación · ${n} min`); pintarHabitos(); }}, `+${n}`)))));
+  }
+  const l = datos && datos.libros;
+  if (l){
+    const pedidas = {}; for (const x of enCola("pagina", vivaEnCola)) pedidas[x.datos.id] = x.datos.p;
+    if (!l.leyendo.length) s.append(tarjeta("Lectura", el("p", {class: "vacio", texto: "Ningún libro empezado."})));
+    for (const b of l.leyendo){
+      const act = pedidas[b.id] != null ? pedidas[b.id] : b.act, pct = b.p ? Math.round(act / b.p * 100) : 0;
+      const inp = el("input", {type: "number", inputmode: "numeric", min: "0", max: String(b.p), value: String(act), "aria-label": `Página de ${b.t}`});
+      s.append(tarjeta("Lectura", el("div", {style: "display:flex;gap:12px;align-items:center"}, portadaEl(b, "portada-h"),
+          el("div", {style: "flex:1;min-width:0"}, el("b", {texto: b.t}), el("div", {class: "sub", texto: b.a || ""}),
+            fila(el("span", {class: "sub", texto: `pág. ${act} de ${b.p}`}), el("span", {class: "num oro", texto: pct + "%"}), "sin-borde"), barra(pct, true))),
+        el("div", {class: "pag"}, el("span", {class: "sub", texto: "Página"}), inp,
+          el("button", {class: "boton dorado", onclick: () => { const v = Math.max(0, Math.min(b.p, parseInt(inp.value, 10))); if (isNaN(v) || v === act) return; encolar("pagina", {id: b.id, p: v}, `${b.t} · pág. ${v}`); pintarHabitos(); }}, "Guardar"))));
+    }
+  }
+  if (!s.children.length) s.append(tarjeta(null, el("p", {class: "vacio", texto: "Sin datos todavía."})));
+}
+function semanaNodos(){
+  const w = datos && datos.semana; if (!w) return [];
+  const COL = ["#C9A84C", "#6F8FB8", "#4FAE7F", "#8E7CC3"], letras = ["L", "M", "X", "J", "V", "S", "D"];
+  const lunes = new Date(w.lunes + "T12:00:00"), H = 110, total = w.dias.map(d => d.reduce((a, x) => a + x, 0));
+  const max = Math.max(60, ...total);
+  const g = sv("svg", {class: "graf", viewBox: `0 0 238 ${H + 16}`, role: "img", "aria-label": "Minutos de estudio de esta semana por bloque"});
+  w.dias.forEach((d, i) => {
+    let y = H;
+    d.forEach((v, k) => { const h = v / max * H; if (h > 0){ y -= h; g.append(sv("rect", {x: i * 34 + 6, y: y + 0.6, width: 22, height: Math.max(0.5, h - 1.2), fill: COL[k]})); } });
+    if (!total[i]) g.append(sv("rect", {x: i * 34 + 6, y: H - 1, width: 22, height: 1, fill: "#1B3558"}));
+    const dia = new Date(lunes); dia.setDate(lunes.getDate() + i);
+    g.append(Object.assign(sv("text", {x: i * 34 + 17, y: H + 13, "text-anchor": "middle", fill: "#8EA0BA", "font-size": 9}), {textContent: `${letras[i]} ${dia.getDate()}`}));
+  });
+  const tot = w.bloques.map((_, k) => w.dias.reduce((a, d) => a + d[k], 0)), todo = tot.reduce((a, x) => a + x, 0);
+  const cuadro = c => el("i", {style: `background:${c}`});
+  const nodos = [el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Esta semana"}), el("div", {class: "num oro", style: "font-size:34px;line-height:1.1", texto: hms(todo * 60)}), g,
+      el("div", {class: "leyenda"}, w.bloques.map((b, k) => el("span", {}, cuadro(COL[k]), b)))),
+    tarjeta("Por bloque", w.bloques.map((b, k) => fila(el("span", {style: "display:inline-flex;gap:8px;align-items:center"}, el("i", {style: `width:10px;height:10px;border-radius:2px;background:${COL[k]};display:inline-block`}), b), el("span", {class: "num", texto: hms(tot[k] * 60)}))))];
+  const dif = todo - w.pasada;
+  nodos.push(tarjeta("Semana pasada", fila(el("span", {class: "sub", texto: "Total"}), el("span", {class: "num", texto: hms(w.pasada * 60)})),
+    fila(el("span", {class: "sub", texto: "Diferencia"}), el("span", {class: "num " + (dif < 0 ? "rojo-t" : "oro"), texto: `${dif < 0 ? "−" : "+"}${hms(Math.abs(dif) * 60)}`}))));
+  return nodos;
+}
+
+/* ---------- Pomodoro en el móvil (v0.82.0): la sesión vive en ESTE iPhone (hora de inicio + tiempo acumulado, así el reloj
+   sigue bien aunque la app se congele) y, al terminar, va a la cola como cualquier otra petición. ---------- */
+const POMO = {leer(){ return LS.leer("g_pomo"); }, guardar(p){ if (p) LS.poner("g_pomo", p); else LS.quitar("g_pomo"); }};
+const POMO_R = 88, POMO_C = 2 * Math.PI * POMO_R, POMO_ATAJO = "Guardian Pomodoro";
+const pomoUI = {sel: null};
+let pomoT = null;
+const dos = n => String(n).padStart(2, "0");
+const hhmm = d => `${dos(d.getHours())}:${dos(d.getMinutes())}`;
+const pomoClave = o => `${o[0]}:${o[1] == null ? "" : o[1]}`;
+function pomoPasado(p, ahora){ return p.acum + (p.desde ? ahora - p.desde : 0); }
+function pomoAlarma(){ const v = LS.leer("g_pomo_alarma"); return v == null ? true : !!v; }
+function pomoAtajo(min){
+  if (!pomoAlarma() || min <= 0) return;
+  try { location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(POMO_ATAJO)}&input=text&text=${Math.ceil(min)}`; } catch(e){}
+}
+function pomoPcOcupado(){
+  const pc = datos && datos.pomo && datos.pomo.pc;
+  if (!pc || !pc.activo || !datos.creado) return false;
+  const t = new Date(datos.creado).getTime();
+  return !isNaN(t) && Date.now() - t < 5 * 60000;                     // foto de hace más de 5 min: el PC está apagado
+}
+function pomoEmpezar(){
+  const po = datos && datos.pomo, o = po && (po.temas || []).find(x => pomoClave(x) === pomoUI.sel);
+  if (!o || POMO.leer() || pomoPcOcupado()) return;
+  const ahora = Date.now();
+  POMO.guardar({tipo: o[0], tema: o[1], nombre: o[2], dur: po.dur, inicio: ahora, acum: 0, desde: ahora});
+  pintarEstudio(); pomoTic(); pomoAtajo(po.dur);
+}
+function pomoAlternar(){
+  const p = POMO.leer(); if (!p) return; const ahora = Date.now();
+  if (p.desde){ p.acum += ahora - p.desde; p.desde = null; POMO.guardar(p); }
+  else { p.desde = ahora; POMO.guardar(p); pomoAtajo((p.dur * 60000 - p.acum) / 60000); }
+  pintarEstudio();
+}
+function pomoCerrar(p, completo, ahora){
+  const total = p.dur * 60000;
+  const fin = completo ? (p.desde ? p.desde + (total - p.acum) : ahora) : ahora;
+  const seg = completo ? p.dur * 60 : Math.floor(Math.min(total, pomoPasado(p, ahora)) / 1000);
+  POMO.guardar(null);
+  if (seg >= 60) encolar("pomodoro", {tipo: p.tipo, tema: p.tema, dur: p.dur, inicio: p.inicio, fin, seg},
+    `${p.tipo === "anki" ? "Anki" : "Tema " + p.tema} · ${Math.floor(seg / 60)} min${completo ? "" : " · interrumpido"}`);
+  if (completo) { try { SND.tachar(); } catch(e){} }
+}
+function pomoFinalizar(){ const p = POMO.leer(); if (!p) return; const ahora = Date.now(); pomoCerrar(p, pomoPasado(p, ahora) >= p.dur * 60000, ahora); pintarEstudio(); }
+function pomoRevisar(){
+  const p = POMO.leer(), ahora = Date.now();
+  if (p && p.desde && pomoPasado(p, ahora) >= p.dur * 60000){ pomoCerrar(p, true, ahora); return true; }
+  return false;
+}
+function pomoTic(){
+  clearInterval(pomoT);
+  pomoT = setInterval(() => {
+    const p = POMO.leer(); if (!p){ clearInterval(pomoT); return; }
+    if (pomoRevisar()){ clearInterval(pomoT); pintarEstudio(); return; }
+    pomoReloj(p);
+  }, 1000);
+}
+function pomoReloj(p, raiz){
+  const q = sel => (raiz || document).querySelector(sel), t = q("#pomo-t"), a = q("#pomo-arco"), h = q("#pomo-h"); if (!t || !a) return;
+  const ahora = Date.now(), rest = Math.max(0, p.dur * 60 - Math.floor(pomoPasado(p, ahora) / 1000));
+  t.textContent = `${dos(Math.floor(rest / 60))}:${dos(rest % 60)}`;
+  a.setAttribute("stroke-dashoffset", String(POMO_C * rest / (p.dur * 60)));
+  if (h) h.textContent = p.desde ? `${hhmm(new Date(p.inicio))} → ${hhmm(new Date(ahora + rest * 1000))}` : "En pausa";
+}
+function pomoEstado(x){
+  return ({local: ["pendiente", "oro"], enviada: ["pendiente", "oro"], hecha: ["en el PC", "ok"]})[x.estado] || ["rechazado", "rojo"];
+}
+function pomoNodos(){
+  const nodos = [], p = POMO.leer(), po = datos && datos.pomo;
+  if (p){
+    const reloj = el("div", {class: "pomo-reloj"},
+      sv("svg", {viewBox: "0 0 200 200", "aria-hidden": "true"},
+        sv("circle", {cx: 100, cy: 100, r: POMO_R, fill: "none", stroke: "#1B3558", "stroke-width": 10}),
+        sv("circle", {id: "pomo-arco", cx: 100, cy: 100, r: POMO_R, fill: "none", stroke: "#C9A84C", "stroke-width": 10, "stroke-linecap": "round",
+          "stroke-dasharray": POMO_C, "stroke-dashoffset": POMO_C, transform: "rotate(-90 100 100)"})),
+      el("div", {class: "pomo-centro"}, el("div", {class: "num", id: "pomo-t"}), el("div", {class: "sub", texto: `de ${p.dur} min`})));
+    const tj = el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Enfoque"}), reloj,
+      el("p", {style: "text-align:center", texto: p.tipo === "anki" ? p.nombre : `Tema ${p.tema} · ${p.nombre}`}),
+      el("p", {class: "sub", id: "pomo-h", style: "text-align:center;margin-top:4px"}),
+      el("div", {class: "pomo-botones"}, el("button", {class: "boton", onclick: pomoAlternar}, p.desde ? "Pausar" : "Reanudar"),
+        el("button", {class: "boton", onclick: pomoFinalizar}, "Finalizar")));
+    pomoReloj(p, tj); nodos.push(tj);
+  } else if (po && (po.temas || []).length){
+    if (!po.temas.some(o => pomoClave(o) === pomoUI.sel)) pomoUI.sel = pomoClave(po.temas[0]);
+    const ocupado = pomoPcOcupado();
+    const marca = el("input", {type: "checkbox", checked: pomoAlarma(), onchange: ev => LS.poner("g_pomo_alarma", ev.currentTarget.checked)});
+    nodos.push(tarjeta("Pomodoro",
+      el("div", {class: "pomo-temas"}, po.temas.map(o => el("button", {class: "pomo-tema" + (pomoClave(o) === pomoUI.sel ? " sel" : ""),
+        onclick: () => { pomoUI.sel = pomoClave(o); pintarEstudio(); }}, el("span", {class: "n", texto: o[0] === "anki" ? "A" : String(o[1])}), el("span", {texto: o[2]})))),
+      fila(el("span", {class: "etq", texto: "Duración"}), el("span", {class: "num", texto: `${po.dur} min`}), "pomo-dur"),
+      el("label", {class: "pomo-check"}, marca, el("span", {texto: "Temporizador del iPhone"})),
+      ocupado ? el("div", {class: "aviso", style: "margin-top:12px", texto: `Pomodoro en marcha en el PC${po.pc.fin ? " · hasta las " + po.pc.fin : ""}`}) : null,
+      el("button", {class: "boton dorado", style: "width:100%;margin-top:12px", disabled: ocupado, onclick: pomoEmpezar}, "Empezar")));
+  }
+  const hechos = COLA.leer().filter(x => x.tipo === "pomodoro").slice(-8).reverse();
+  if (hechos.length) nodos.push(tarjeta("Hechos en el móvil", hechos.map(x => {
+    const [tx, cl] = pomoEstado(x), cuando = new Date(x.datos.inicio);
+    return fila(el("div", {}, el("div", {texto: x.resumen}), el("div", {class: "sub", texto: `${hoyLocal() === `${cuando.getFullYear()}-${dos(cuando.getMonth() + 1)}-${dos(cuando.getDate())}` ? "" : `${cuando.getDate()}/${cuando.getMonth() + 1} · `}${hhmm(cuando)}–${hhmm(new Date(x.datos.fin))}${x.estado === "rechazada" && x.resultado ? " · " + x.resultado : ""}`})), chip(tx, cl));
+  })));
+  return nodos;
+}
+
+/* ---------- sonido y animaciones (todo generado en el propio iPhone, sin archivos ni internet) ---------- */
+let AC = null;
+function desbloquearAudio(){
+  try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch(e){}
+}
+document.addEventListener("pointerdown", desbloquearAudio, {passive: true});
+function tono(f, t, d, tipo, v){
+  if (!AC || AC.state !== "running") return;
+  const o = AC.createOscillator(), g = AC.createGain(); o.type = tipo || "triangle"; o.frequency.value = f;
+  const s = AC.currentTime + t; g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v || .12, s + .02); g.gain.exponentialRampToValueAtTime(.0001, s + d);
+  o.connect(g); g.connect(AC.destination); o.start(s); o.stop(s + d + .05);
+}
+const SND = {
+  nivel(){ [392, 523, 659, 784, 1047].forEach((f, i) => tono(f, .15 + i * .16, .5)); tono(1568, 1.0, 1.2, "sine", .08); },
+  tachar(){ tono(660, .02, .12, "sine", .1); tono(990, .14, .25, "sine", .1); },
+  dia(){ [523, 659, 784].forEach(f => tono(f, .9, 1.1, "sine", .07)); tono(1047, 1.2, 1.2, "sine", .07); },
+  entreno(){ for (let i = 0; i < 6; i++) tono(440 + i * 55, .3 + i * .22, .15, "square", .04); tono(880, 1.7, .8, "triangle", .1); },
+  pase(){ tono(300, .5, .12, "square", .05); tono(784, .95, .5); tono(1175, 1.2, .9, "sine", .09); },
+  marca(){ tono(523, .9, .2); tono(784, 1.05, .2); tono(1047, 1.25, .8, "triangle", .14); },
+  fin(){ tono(880, 0, .15, "sine", .12); tono(880, .25, .15, "sine", .12); tono(1175, .5, .3, "sine", .12); }
+};
+function sonar(k){ if (pref("sonido") && SND[k]) { desbloquearAudio(); try { SND[k](); } catch(e){} } }
+const menosMovimiento = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const SHIELD = '<svg class="sh" width="120" height="136" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1.5 29.5 6v12.5c0 8-5.6 13.4-13.5 16C8.1 31.9 2.5 26.500 2.500 18.500V6z" fill="#12233D" stroke="#C9A84C" stroke-width="1.6"/><path d="M16 9v17M10 14h12" stroke="#C7D0DE" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function desdeHTML(txt){ const d = new DOMParser().parseFromString("<body>" + txt + "</body>", "text/html"); return [...d.body.childNodes]; }   // solo plantillas fijas; los datos pasan por esc()
+function escudoEl(r){
+  r = Math.max(0, Math.floor(Number(r)) || 0);
+  return desdeHTML(`<svg class="sh" width="100" height="116" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 1.5 29.5 6v12.5c0 8-5.6 13.4-13.5 16C8.1 31.9 2.5 26.5 2.5 18.5V6z" fill="#12233D" stroke="#C9A84C" stroke-width="1.6"/><text x="16" y="23" text-anchor="middle" fill="#C7D0DE" font-family="Arial Narrow,sans-serif" font-weight="700" font-size="13">${r || ""}</text></svg>`)[0];
+}
+function emblemaEl(rango){
+  const r = Math.max(0, Math.floor(Number(rango)) || 0);
+  if (r < 1 || r > 23) return escudoEl(r);
+  const img = el("img", {class: "sh emblema", alt: "", src: `rangos/rango_${String(r).padStart(2, "0")}.png`}); img.onerror = () => img.replaceWith(escudoEl(r)); return img;
+}
+function chispas(n){ let s = ""; for (let i = 0; i < n; i++){ const a = i / n * 6.283, d = 90 + Math.random() * 50;
+  s += `<i class="spark" style="--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d).toFixed(0)}px;animation-delay:${(.55 + Math.random() * .3).toFixed(2)}s"></i>`; } return s; }
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
+const CEL = {
+  tachar: () => `<div class="tarea" style="position:relative;display:flex;align-items:center;gap:12px;background:#0C1A2E;border:1px solid var(--borde2);border-radius:8px;padding:16px 20px;font-size:18px"><span class="marca-t boxok" style="width:22px;height:22px;border-radius:4px;display:grid;place-items:center"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path class="draw" d="M2.5 7.5 5.5 10.5 11.5 3.5" fill="none" stroke="#0A1424" stroke-width="2"/></svg></span><span class="tn strike">Tarea de ejemplo</span><span class="plus">+5</span></div>`,
+  nivel: d => `<svg class="rays" viewBox="0 0 260 260" aria-hidden="true">${[0, 30, 60, 90, 120, 150].map(a => `<rect x="127" y="0" width="6" height="260" fill="#C9A84C" opacity=".13" transform="rotate(${a} 130 130)"/>`).join("")}</svg><div class="burst"></div>${chispas(16)}<span data-emb="${Number(d.rango) || 0}"></span><div class="t1" style="margin-top:16px">${d.nuevoRango ? `NIVEL ${d.nivel} · NUEVO RANGO` : `NIVEL ${d.nivel}`}</div><div class="t2">${esc(d.nombre)}</div><div class="xp"><i></i></div><div class="t3">${d.racha != null ? `Racha de ${d.racha} días` : ""}</div>`,
+  dia: () => `<svg class="glow" width="170" height="170" viewBox="0 0 116 116" aria-hidden="true"><circle cx="58" cy="58" r="50" fill="none" stroke="#1B3558" stroke-width="8"/><circle class="ringc" cx="58" cy="58" r="50" fill="none" stroke="#C9A84C" stroke-width="8" stroke-linecap="round" transform="rotate(-90 58 58)"/><text x="58" y="68" text-anchor="middle" fill="#E4EAF3" font-weight="700" font-size="30">✓</text></svg><div class="t1" style="margin-top:18px">MISIÓN CUMPLIDA</div><div class="t2">Día completado</div><div class="t3">Todas las tareas de hoy, tachadas</div>`,
+  entreno: d => `<div class="lbl" style="margin-bottom:14px;color:#8EA0BA;letter-spacing:.2em">${esc(d.nombre)}</div><div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;justify-content:center">${Array.from({length: Math.min(d.series, 12)}, (_, i) => `<div class="dot" style="animation-delay:${.2 + i * .18}s,${.35 + i * .18}s"></div>`).join("")}</div><div class="count">${d.series}</div><div class="t1" style="margin-top:10px">SERIES ANOTADAS</div><div class="t2">Entreno terminado</div><div class="t3">${esc(d.pie || "")}</div>`,
+  pase: d => `<svg class="lock" width="44" height="48" viewBox="0 0 24 26" style="position:absolute;top:26%" aria-hidden="true"><rect x="4" y="11" width="16" height="12" rx="2" fill="#12233D" stroke="#C9A84C" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#C9A84C" stroke-width="1.6"/></svg><div class="reward"><div class="lbl" style="color:#8EA0BA;letter-spacing:.2em">${d.nivel ? `NIVEL ${d.nivel}` : "RECOMPENSA"}</div>${SHIELD.replace('width="120" height="136"', 'width="52" height="58"')}<div class="big" style="font-size:19px;padding:0 10px;font-family:var(--cond)">${esc(d.titulo)}</div><div class="shine"></div></div><div class="t1" style="margin-top:22px;animation-delay:1.6s">RECOMPENSA DESBLOQUEADA</div><div class="t3" style="animation-delay:1.9s">Se canjea en Guardian, en el PC</div>`,
+  marca: d => `<div class="flash"></div><div class="lbl" style="color:#8EA0BA;letter-spacing:.2em">${esc(d.nombre).toUpperCase()}</div><div class="cnum" id="cnum">${esc(d.antes)}</div><div class="badge">NUEVA MEJOR MARCA</div><div class="t3" style="animation-delay:1.8s">${esc(d.pie || "")}</div>`
+};
+const PRUEBAS_ANIM = [["nivel", "Nivel", {nivel: 12, nombre: "Perroflauta II", rango: 1, racha: 7, nuevoRango: true}], ["tachar", "Tachar", {}], ["dia", "Día completo", {}],
+  ["entreno", "Entreno", {nombre: "Tren superior", series: 10, pie: "55 min"}], ["pase", "Recompensa", {titulo: "Recompensa de prueba", nivel: 12}],
+  ["marca", "Mejor marca", {nombre: "1000 m", antes: "3:40", despues: "3:38", pie: "Antes: 3:40"}]];
+const colaCel = []; let celActiva = false;
+function celebrar(tipo, d, forzar){
+  if (!forzar && !pref("anim") && !pref("sonido")) return;
+  colaCel.push([tipo, d || {}, !!forzar]); if (!celActiva) siguienteCel();
+}
+function siguienteCel(){
+  const sig = colaCel.shift(); if (!sig){ celActiva = false; return; }
+  celActiva = true; const [tipo, d, forzar] = sig; sonar(tipo);
+  if (!pref("anim") && !forzar){ celActiva = false; return siguienteCel(); }
+  cerrarCel(true);
+  const o = el("div", {id: "celebra", role: "dialog", "aria-label": "Celebración", onclick: () => cerrarCel()}); o.append(...desdeHTML(CEL[tipo](d) + '<div class="hint">Toca para cerrar</div>'));
+  const ph = o.querySelector("[data-emb]"); if (ph) ph.replaceWith(emblemaEl(ph.dataset.emb));
+  if (menosMovimiento()) o.classList.add("quieta");
+  document.body.append(o);
+  if (tipo === "marca" && !menosMovimiento()) setTimeout(() => { const n = $("cnum"); if (n){ n.textContent = d.despues; n.classList.add("tick"); } }, 900);
+  else if (tipo === "marca" && $("cnum")) $("cnum").textContent = d.despues;
+  o._t = setTimeout(() => cerrarCel(), 6500);
+}
+function cerrarCel(silencio){
+  const o = $("celebra"); if (o){ clearTimeout(o._t); o.remove(); }
+  if (!silencio) setTimeout(siguienteCel, 250);
+}
+
+/* Qué celebrar al cambiar la foto del PC. La primera vez solo se anota el punto de partida (sin fiestas por cosas antiguas). */
+function revisarCelebraciones(previo, d){
+  try {
+    const n = d.nivel, v = LS.leer("g_visto") || {};
+    if (n && typeof n.nivel === "number"){
+      if (v.nivel != null && n.nivel > v.nivel) celebrar("nivel", {nivel: n.nivel, nombre: ((n.rango_nombre || "") + " " + (n.romano || "")).trim() || n.nombre, rango: n.rango, racha: n.racha, nuevoRango: v.rango != null && n.rango !== v.rango});
+      if (v.nivel == null || n.nivel > v.nivel) { v.nivel = n.nivel; v.rango = n.rango; }
+    }
+    const t = d.tareas || [];
+    if (t.length && t.every(x => x.hecha) && v.dia !== d.hoy){ if (v.dia != null || (previo && previo.tareas && previo.tareas.some(x => !x.hecha))) celebrar("dia"); v.dia = d.hoy; }
+    else if (v.dia == null) v.dia = "";
+    const p = d.pase && d.pase.premios;
+    if (p){
+      const abiertos = p.filter(x => x.estado !== "BLOQUEADA").map(x => x.titulo + "|" + x.nivel);
+      if (v.premios != null) for (const x of p) if (x.estado !== "BLOQUEADA" && !v.premios.includes(x.titulo + "|" + x.nivel)) celebrar("pase", {titulo: x.titulo, nivel: x.nivel});
+      v.premios = abiertos;
+    }
+    LS.poner("g_visto", v);
+  } catch(e){}
+}
+
+/* ---------- Físicas ---------- */
+const fis = {vista: "inicio", ses: null, borr: null, desc: null, abierto: null};
+const FIS_BORR = "g_borradores";
+function fisicas(){ return (datos && datos.fisicas) || null; }
+function numTxt(n){ return n == null ? "" : String(n).replace(".", ","); }
+function mmss(s){ s = Math.round(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function leerMmss(t){ const m = String(t).trim().match(/^(\d+):([0-5]?\d)$/); if (m) return +m[1] * 60 + +m[2]; const n = parseFloat(String(t).replace(",", ".")); return isFinite(n) ? n : null; }
+function valorPrueba(p, v){ return v == null ? "—" : (p.unidad === "mm:ss" ? mmss(v) : `${numTxt(v)} ${p.unidad === "s" ? "s" : p.unidad === "rep" ? "rep" : ""}`.trim()); }
+function pruebaMejor(p, a, b){ return p.mejor_es === "menos" ? a < b : a > b; }
+function volver(){ fis.vista = "inicio"; fis.ses = null; fis.borr = null; pararDescanso(); soltarPantalla(); pintarFisicas(); window.scrollTo(0, 0); }
+function refrescarFisicas(){ if (!$("t-fisicas").hidden && fis.vista === "inicio") pintarFisicas(); }
+const MOD = {fuerza: "Fuerza", resistencia: "Resistencia", agilidad: "Agilidad", movilidad: "Movilidad", mixta: "Mixta"};
+const hora = m => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+function pintarFisicas(){
+  const s = $("t-fisicas"); s.replaceChildren();
+  if (fis.vista === "entreno" && fis.ses) return pintarEntreno(s);
+  if (fis.vista === "resumen" && fis.ses) return pintarResumen(s);
+  if (fis.vista === "marca") return pintarMarca(s);
+  const f = fisicas();
+  s.append(pintarColaTarjeta());
+  if (!f){ s.append(sinDatos("físicas")); return; }
+  const hoy = f.hoy || [];
+  if (!hoy.length) s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: "Hoy"}), el("p", {class: "vacio", texto: "Hoy no tienes entreno planificado."}),
+    f.proxima ? el("p", {class: "sub", texto: `Siguiente: ${f.proxima.n} · ${fechaCorta(f.proxima.f)}`}) : null));
+  for (const x of hoy) s.append(tarjetaSesion(x));
+  if (f.semana) s.append(tarjeta("Esta semana", el("div", {class: "semana"}, f.semana.map((d, i) => {
+    const hecho = d.s.length && d.s.every(x => x.e === "completada"), parte = d.s.some(x => x.e === "completada");
+    return el("div", {class: "dia" + (d.f === datos.hoy ? " hoy" : "") + (hecho ? " ok" : "")}, DIAS_SEM[i], el("b", {texto: String(+d.f.slice(8))}), el("i", {texto: hecho ? "✓" : (d.s.length ? (parte ? "◐" : "●") : "")}));
+  }))));
+  if (f.pruebas && f.pruebas.length){
+    s.append(tarjeta("Pruebas", f.pruebas.map(p => el("div", {class: "prueba"},
+      el("div", {class: "fila"}, el("b", {texto: p.nombre}), chip(p.puntos != null ? `${p.puntos} pts` : "sin marca", p.puntos >= 10 ? "ok" : "")),
+      el("div", {class: "sub", texto: `Última ${valorPrueba(p, p.ultima)} · mejor ${valorPrueba(p, p.mejor)} · objetivo ${valorPrueba(p, p.objetivo)}`}),
+      p.sig_marca != null ? el("div", {class: "sub", texto: `Siguiente punto: ${valorPrueba(p, p.sig_marca)}`}) : null)),
+      el("button", {class: "boton dorado grande", id: "b-marca", style: "margin-top:12px", onclick: () => { fis.vista = "marca"; pintarFisicas(); window.scrollTo(0, 0); }}, "Apuntar marca")));
+  }
+}
+function pintarColaTarjeta(){
+  const l = COLA.leer(); if (!l.length) return document.createDocumentFragment();
+  const filas = l.slice().reverse().map(x => { const [t, c] = estadoDe(x);
+    return el("div", {class: "fila"}, el("span", {texto: x.resumen}), el("span", {style: "display:flex;gap:8px;align-items:center"}, chip(t, c),
+      x.estado === "error" ? el("button", {class: "linea", onclick: () => { x.estado = "local"; COLA.guardar(l); enviarCola(); }}, "Reintentar") : null)); });
+  const err = l.find(x => x.estado === "error");
+  return tarjeta("Pendiente de enviar al PC", filas, err ? el("p", {class: "sub", style: "margin-top:8px", texto: "No se pudo enviar. ¿Has ejecutado el SQL nuevo en Supabase? (docs/MOVIL_SUPABASE.sql)"}) : null);
+}
+function tarjetaSesion(x){
+  const hecho = x.hecho && x.hecho.estado === "completada";
+  return el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: `Hoy · ${hora(x.inicio_min)}`}),
+    el("div", {class: "num", style: "font-size:26px;line-height:1.15;overflow-wrap:anywhere", texto: x.nombre}),
+    el("p", {class: "sub", texto: `${MOD[x.modalidad] || x.modalidad} · ${x.dur_min} min · ${x.ejercicios} ejercicios · ${x.series} series`}),
+    hecho ? el("p", {style: "margin:8px 0;color:var(--okt)", texto: "✓ Entreno anotado"}) : null,
+    el("button", {class: "boton dorado grande", id: "b-empezar", style: "margin-top:10px", onclick: () => empezar(x)}, hecho ? "Volver a abrir" : (borrador(x) ? "Continuar entreno" : "Empezar entreno")));
+}
+
+/* ---- apuntar marca ---- */
+function pintarMarca(s){
+  const f = fisicas() || {}, ps = f.pruebas || [];
+  if (!fis.marca) fis.marca = {clave: ps[0] && ps[0].clave, valor: null};
+  const m = fis.marca, p = ps.find(x => x.clave === m.clave) || ps[0];
+  if (m.valor == null && p) m.valor = p.ultima != null ? p.ultima : (p.objetivo != null ? p.objetivo : 0);
+  const paso = p ? (p.unidad === "mm:ss" ? 1 : (p.unidad === "s" ? .1 : 1)) : 1;
+  const mostrar = v => p && p.unidad === "mm:ss" ? mmss(v) : numTxt(Math.round(v * 10) / 10);
+  s.append(el("div", {class: "cab-sub"}, el("button", {class: "icono-btn", "aria-label": "Volver", onclick: volver}, "‹"), el("div", {class: "t", texto: "Apuntar marca"})));
+  s.append(el("div", {class: "filtros"}, ps.map(x => el("button", {class: x.clave === (p && p.clave) ? "activa" : "", onclick: () => { m.clave = x.clave; m.valor = null; pintarFisicas(); }}, x.nombre))));
+  if (!p){ s.append(sinDatos("pruebas")); return; }
+  s.append(el("div", {class: "tarjeta heroe", style: "text-align:center"}, el("span", {class: "etq", texto: `${p.nombre} · ${p.unidad === "mm:ss" ? "min:seg" : p.unidad}`}),
+    el("div", {class: "stp", style: "justify-content:center;margin:12px 0"}, el("button", {"aria-label": "Menos", onclick: () => { m.valor = Math.max(0, +(m.valor - paso * (p.unidad === "mm:ss" ? 1 : 1)).toFixed(2)); pintarFisicas(); }}, "−"),
+      el("div", {class: "v", id: "marca-v", style: "font-size:48px;min-width:140px", texto: mostrar(m.valor)}), el("button", {"aria-label": "Más", onclick: () => { m.valor = +(m.valor + paso).toFixed(2); pintarFisicas(); }}, "+")),
+    el("p", {class: "sub", texto: `Última ${valorPrueba(p, p.ultima)} · mejor ${valorPrueba(p, p.mejor)} · objetivo ${valorPrueba(p, p.objetivo)}`}),
+    el("button", {class: "boton dorado grande", id: "b-guardar-marca", style: "margin-top:12px", onclick: () => guardarMarca(p, m.valor)}, "Guardar marca")));
+}
+function guardarMarca(p, valor){
+  const mejora = p.mejor == null || pruebaMejor(p, valor, p.mejor);
+  encolar("marca", {clave: p.clave, valor, fecha: hoyLocal()}, `${p.nombre}: ${valorPrueba(p, valor)}`);
+  fis.marca = null; fis.vista = "inicio"; pintarFisicas(); avisar(`Marca guardada en el iPhone: ${valorPrueba(p, valor)}.`);
+  if (mejora) celebrar("marca", {nombre: p.nombre, antes: valorPrueba(p, p.mejor), despues: valorPrueba(p, valor), pie: p.mejor != null ? `Antes: ${valorPrueba(p, p.mejor)}` : "Primera marca"});
+}
+
+/* ---- entreno ---- */
+const claveBorr = x => `${x.serie}|${x.fecha_original}`;
+function borrador(x){ const b = LS.leer(FIS_BORR) || {}; return b[claveBorr(x)] || null; }
+function guardarBorrador(){ if (!fis.ses) return; const b = LS.leer(FIS_BORR) || {}; b[claveBorr(fis.ses)] = fis.borr; LS.poner(FIS_BORR, b); }
+function quitarBorrador(x){ const b = LS.leer(FIS_BORR) || {}; delete b[claveBorr(x)]; LS.poner(FIS_BORR, b); }
+function esCarrera(f){ return f.pd != null || f.pri != null || (f.pt != null && f.pr == null && f.pk == null); }
+function prerrelleno(x, f, anterior){
+  const r = {hecho: false};
+  if (f.pd != null || f.pri != null){ r.dist = f.pd != null ? f.pd : 0; r.dur = f.pt != null ? f.pt : (f.pd && f.pri ? Math.round(f.pd / 1000 * f.pri) : 0); }
+  else if (f.pt != null && f.pr == null){ r.dur = f.pt; }
+  else { r.rep = f.pr != null ? f.pr : 0; if (f.pk != null || x.modalidad === "fuerza") r.kg = f.pk != null ? f.pk : 0; }
+  if (anterior){ if (r.kg != null && anterior[1] != null && f.pk == null) r.kg = anterior[1]; if (r.rep != null && anterior[0] != null && f.pr == null) r.rep = anterior[0]; }
+  return r;
+}
+function empezar(x){
+  const previo = borrador(x);
+  if (previo) fis.borr = previo;
+  else {
+    const ult = x.ultima || {}, cont = {};
+    fis.borr = {estado: "completada", notas: "", inicio: Date.now(), filas: x.filas.map(f => { const k = f.ej; const i = cont[k] = (cont[k] || 0) + 1; return Object.assign({e: f.e, s: f.s, r: f.r, n: ""}, prerrelleno(x, f, (ult[k] || [])[i - 1])); })};
+    if (x.hecho){ for (const h of x.hecho.resultados || []){ const t = fis.borr.filas.find(y => y.e === h.e && y.s === h.s && y.r === h.r); if (t){ Object.assign(t, {rep: h.rep, kg: h.kg, dur: h.dur, dist: h.dist, rpe: h.rpe, rir: h.rir, desc: h.desc, hecho: true}); } } fis.borr.notas = x.hecho.notas || ""; }
+  }
+  fis.ses = x; fis.vista = "entreno"; fis.abierto = null; pintarFisicas(); window.scrollTo(0, 0); pedirPantalla();
+}
+function ejercicios(x){
+  const g = []; x.filas.forEach((f, i) => { const k = f.e + "|" + (f.r || ""); let h = g[g.length - 1];
+    if (!h || h.k !== k){ h = {k, titulo: f.et || f.ej, ej: f.ej, filas: []}; g.push(h); } h.filas.push(i); });
+  return g;
+}
+function pintarEntreno(s){
+  const x = fis.ses, b = fis.borr, hechas = b.filas.filter(y => y.hecho).length;
+  s.append(el("div", {class: "cab-sub"}, el("button", {class: "icono-btn", "aria-label": "Volver", onclick: () => { guardarBorrador(); volver(); }}, "‹"), el("div", {class: "t", texto: x.nombre})));
+  s.append(el("div", {class: "tarjeta", style: "margin-top:0"}, fila(el("span", {class: "sub", texto: "Series hechas"}), el("b", {class: "num", texto: `${hechas}/${b.filas.length}`})), el("div", {class: "barra-progreso"}, el("i", {style: `width:${b.filas.length ? hechas / b.filas.length * 100 : 0}%`}))));
+  for (const g of ejercicios(x)){
+    const ult = x.ultima && x.ultima[g.ej];
+    s.append(el("div", {class: "tarjeta"}, el("div", {class: "ej-cab"}, el("b", {texto: g.titulo})),
+      ult ? el("div", {class: "ult", texto: "La última vez: " + ult.map(([r, k]) => k ? `${numTxt(r)}×${numTxt(k)} kg` : `${numTxt(r)}`).join(" · ")}) : null,
+      g.filas.map(i => filaSerie(x, i))));
+  }
+  s.append(el("button", {class: "boton dorado grande", id: "b-terminar", style: "margin-top:6px", onclick: () => { guardarBorrador(); fis.vista = "resumen"; pararDescanso(); pintarFisicas(); window.scrollTo(0, 0); }}, "Terminar entreno"));
+}
+function stepper(valor, paso, unidad, cambia, etq, fmt){
+  const v = el("span", {class: "v", texto: fmt ? fmt(valor) : numTxt(valor)});
+  const mover = d => { const n = Math.max(0, +(((valor || 0) + d)).toFixed(2)); cambia(n); };
+  return el("div", {class: "stp", role: "group", "aria-label": etq}, el("button", {"aria-label": `${etq}: menos`, onclick: () => mover(-paso)}, "−"), v, el("button", {"aria-label": `${etq}: más`, onclick: () => mover(paso)}, "+"), unidad ? el("span", {class: "u", texto: unidad}) : null);
+}
+function filaSerie(x, i){
+  const b = fis.borr, y = b.filas[i], p = x.filas[i], rec = () => { guardarBorrador(); pintarFisicas(); };
+  const ctrl = [];
+  if (y.dist != null){
+    ctrl.push(el("input", {class: "mini-in", inputmode: "numeric", "aria-label": "Distancia en metros", value: String(y.dist), onchange: ev => { y.dist = Math.max(0, parseFloat(ev.target.value.replace(",", ".")) || 0); guardarBorrador(); }}), el("span", {class: "u sub", texto: "m"}),
+      el("input", {class: "mini-in", inputmode: "text", "aria-label": "Tiempo en minutos y segundos", value: mmss(y.dur || 0), onchange: ev => { const n = leerMmss(ev.target.value); if (n != null) y.dur = Math.round(n); ev.target.value = mmss(y.dur || 0); guardarBorrador(); }}));
+  } else if (y.rep == null && y.dur != null){
+    ctrl.push(stepper(y.dur, 5, "s", n => { y.dur = n; rec(); }, "Segundos"));
+  } else {
+    ctrl.push(stepper(y.rep, 1, "rep", n => { y.rep = n; rec(); }, "Repeticiones"));
+    if (y.kg != null) ctrl.push(stepper(y.kg, .5, "kg", n => { y.kg = n; rec(); }, "Peso"));
+  }
+  const abierto = fis.abierto === i;
+  const marcar = () => { y.hecho = !y.hecho; if (y.hecho && pref("descanso")) iniciarDescanso(y.desc != null ? y.desc : (p.pdesc != null ? p.pdesc : (p.prec != null ? p.prec : 90))); else if (!y.hecho) pararDescanso(); rec(); };
+  return el("div", {class: "serie"}, el("span", {class: "n", texto: String(p.s || p.r || i + 1)}), ctrl,
+    el("button", {class: "chk" + (y.hecho ? " d" : ""), "aria-label": `Serie ${p.s || i + 1} ${y.hecho ? "hecha" : "sin hacer"}`, "aria-pressed": y.hecho ? "true" : "false", onclick: marcar},
+      y.hecho ? sv("svg", {width: 22, height: 22, viewBox: "0 0 14 14", "aria-hidden": "true"}, sv("path", {d: "M2.5 7.500 5.500 10.500 11.500 3.500", fill: "none", stroke: "#0A1424", "stroke-width": 2})) : null),
+    el("button", {class: "linea", style: "min-height:32px;padding:3px 8px;font-size:12px", onclick: () => { fis.abierto = abierto ? null : i; guardarBorrador(); pintarFisicas(); }}, abierto ? "Menos detalles" : "Más detalles"),
+    abierto ? el("div", {class: "det"},
+      detalle("RIR", y.rir, v => { y.rir = v; }), detalle("RPE", y.rpe, v => { y.rpe = v; }), detalle("Descanso real (s)", y.desc, v => { y.desc = v; }),
+      el("label", {}, "Notas", el("input", {class: "largo", value: y.n || "", maxlength: 200, onchange: ev => { y.n = ev.target.value.slice(0, 200); guardarBorrador(); }}))) : null);
+}
+function detalle(etq, valor, poner){
+  return el("label", {}, etq, el("input", {inputmode: "decimal", value: valor != null ? numTxt(valor) : "", onchange: ev => { const t = ev.target.value.trim(); poner(t === "" ? null : (isFinite(parseFloat(t.replace(",", "."))) ? parseFloat(t.replace(",", ".")) : null)); guardarBorrador(); }}));
+}
+
+/* ---- resumen y guardado ---- */
+function pintarResumen(s){
+  const x = fis.ses, b = fis.borr, hechas = b.filas.filter(y => y.hecho).length, total = b.filas.length;
+  if (!b.estadoElegido) b.estado = hechas === total ? "completada" : (hechas ? "parcial" : "no_realizada");
+  const ESTADOS = [["completada", "Completado"], ["parcial", "Parcial"], ["cancelada", "Cancelado"], ["no_realizada", "No realizado"]];
+  s.append(el("div", {class: "cab-sub"}, el("button", {class: "icono-btn", "aria-label": "Volver al entreno", onclick: () => { fis.vista = "entreno"; pintarFisicas(); }}, "‹"), el("div", {class: "t", texto: "Resumen"})));
+  s.append(el("div", {class: "tarjeta heroe"}, el("span", {class: "etq", texto: x.nombre}), el("div", {class: "num oro", style: "font-size:40px", texto: `${hechas}/${total}`}), el("p", {class: "sub", texto: "series anotadas"}),
+    el("div", {class: "etq", style: "margin-top:12px", texto: "Estado"}),
+    el("div", {class: "filtros", style: "flex-wrap:wrap"}, ESTADOS.map(([k, t]) => el("button", {class: b.estado === k ? "activa" : "", onclick: () => { b.estado = k; b.estadoElegido = true; guardarBorrador(); pintarFisicas(); }}, t))),
+    el("label", {for: "r-notas", texto: "Notas del entreno"}), el("input", {id: "r-notas", value: b.notas || "", maxlength: 500, onchange: ev => { b.notas = ev.target.value.slice(0, 500); guardarBorrador(); }}),
+    el("button", {class: "boton dorado grande", id: "b-guardar-entreno", onclick: guardarEntreno}, "Guardar entreno")));
+}
+function filasParaEnviar(x, b){
+  return b.filas.filter(y => y.hecho).map(y => { const o = {e: y.e, s: y.s, r: y.r};
+    for (const [c, l] of [["rep", "rep"], ["kg", "kg"], ["dur", "dur"], ["dist", "dist"], ["rpe", "rpe"], ["rir", "rir"], ["desc", "desc"]]) if (y[c] != null) o[l] = y[c];
+    if (y.n) o.n = y.n; return o; });
+}
+function guardarEntreno(){
+  const x = fis.ses, b = fis.borr;
+  encolar("entreno", {serie: x.serie, fecha_original: x.fecha_original, estado: b.estado, notas: (b.notas || "").slice(0, 500), filas: filasParaEnviar(x, b)}, `Entreno: ${x.nombre}`);
+  const n = b.filas.filter(y => y.hecho).length;
+  quitarBorrador(x); pararDescanso(); soltarPantalla(); const nombre = x.nombre;
+  fis.vista = "inicio"; fis.ses = null; fis.borr = null; pintarFisicas(); window.scrollTo(0, 0);
+  avisar("Entreno guardado en el iPhone; se enviará al PC.");
+  if (b.estado === "completada" || b.estado === "parcial") celebrar("entreno", {nombre, series: n, pie: `${Math.max(1, Math.round((Date.now() - b.inicio) / 60000))} min`});
+}
+
+/* ---- descanso, pantalla encendida ---- */
+let wl = null;
+async function pedirPantalla(){ try { if (navigator.wakeLock) wl = await navigator.wakeLock.request("screen"); } catch(e){} }
+function soltarPantalla(){ try { if (wl) wl.release(); } catch(e){} wl = null; }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && fis.vista === "entreno" && !wl) pedirPantalla(); });
+function pararDescanso(){ clearInterval(fis.desc && fis.desc.t); fis.desc = null; const d = $("descanso"); if (d) d.remove(); document.body.classList.remove("con-descanso"); }
+function iniciarDescanso(seg){
+  pararDescanso(); if (!seg) return;
+  fis.desc = {fin: Date.now() + seg * 1000, seg};
+  const caja = el("div", {id: "descanso", role: "timer", "aria-label": "Descanso"}, el("span", {class: "t", id: "d-t", texto: mmss(seg)}), el("span", {class: "d", texto: "Descanso"}),
+    el("button", {onclick: () => { fis.desc.fin += 30000; pintarDescanso(); }}, "+30 s"), el("button", {id: "d-saltar", onclick: pararDescanso}, "Saltar"));
+  document.body.append(caja); document.body.classList.add("con-descanso");
+  fis.desc.t = setInterval(pintarDescanso, 250); pintarDescanso();
+}
+function pintarDescanso(){
+  if (!fis.desc) return; const r = Math.ceil((fis.desc.fin - Date.now()) / 1000), t = $("d-t");
+  if (r <= 0){ const c = $("descanso"); if (c) c.classList.add("fin"); if (t) t.textContent = "0:00"; clearInterval(fis.desc.t); sonar("fin"); try { navigator.vibrate && navigator.vibrate(200); } catch(e){} setTimeout(pararDescanso, 4000); return; }
+  if (t) t.textContent = mmss(r);
+}
+
+/* ---------- estantería de libros ---------- */
+const portadas = new Map();   // libro -> url (blob) ya descifrada
+async function portadaDe(b){
+  if (portadas.has(b.id)) return portadas.get(b.id);
+  try {
+    const hs = await api(`/rest/v1/movil_portadas?libro=eq.${b.id}&select=hash,datos`);
+    if (!hs || !hs.length) return null;
+    const cache = await kvGet("portada:" + b.id);
+    if (cache && cache.hash === hs[0].hash){ const u = URL.createObjectURL(cache.blob); portadas.set(b.id, u); return u; }
+    const d = await descifrar(hs[0].datos), blob = new Blob([b64(d.img)], {type: "image/jpeg"});
+    await kvPut("portada:" + b.id, {hash: hs[0].hash, blob}); const u = URL.createObjectURL(blob); portadas.set(b.id, u); return u;
+  } catch(e){ return null; }
+}
+function portadaEl(b, clase){
+  const caja = el("div", {class: clase}, el("span", {texto: b.t}));
+  caja.style.background = b.c || "#1B3558";
+  if (b.tp) portadaDe(b).then(u => { if (u){ caja.replaceChildren(el("img", {src: u, alt: `Portada de ${b.t}`})); } });
+  return caja;
+}
+function abrirFicha(b){
+  cerrarFicha();
+  const caja = el("div", {class: "caja"}, portadaEl(b, "grande-portada"), el("div", {style: "font-family:var(--cond);font-weight:700;font-size:22px;text-align:center;overflow-wrap:anywhere", texto: b.t}),
+    el("div", {class: "sub", style: "text-align:center", texto: b.a || "Autor desconocido"}),
+    el("div", {style: "margin:10px 0"}, fila(el("span", {class: "sub", texto: "Páginas"}), el("span", {texto: String(b.p || "—")})), b.g ? fila(el("span", {class: "sub", texto: "Género"}), el("span", {texto: b.g})) : null,
+      b.f ? fila(el("span", {class: "sub", texto: "Terminado"}), el("span", {texto: fechaCorta(b.f)})) : null, b.v ? fila(el("span", {class: "sub", texto: "Nota"}), el("span", {class: "oro", texto: estrellas(b.v)})) : null),
+    el("button", {class: "boton grande", id: "b-cerrar-ficha", onclick: cerrarFicha}, "Cerrar"));
+  document.body.append(el("div", {id: "ficha", role: "dialog", "aria-modal": "true", "aria-label": b.t, onclick: ev => { if (ev.target.id === "ficha") cerrarFicha(); }}, caja));
+}
+function cerrarFicha(){ const f = $("ficha"); if (f) f.remove(); }
+
+
+async function animarTachado(boton, t){
+  sonar("tachar"); if (!pref("anim") || menosMovimiento()) return;
+  const f = boton.closest(".tarea"); if (!f) return;
+  try {
+    f.style.position = "relative"; const caja = f.querySelector(".marca-t");
+    if (caja){ caja.classList.add("boxok"); caja.append(sv("svg", {width: 14, height: 14, viewBox: "0 0 14 14", "aria-hidden": "true"}, sv("path", {class: "draw", d: "M2.5 7.5 5.500 10.500 11.500 3.500", fill: "none", stroke: "#0A1424", "stroke-width": 2}))); }
+    const tn = f.querySelector(".tn"); if (tn) tn.classList.add("strike");
+    if (t.recompensa) f.append(el("span", {class: "plus", texto: `+${t.recompensa}`}));
+    await new Promise(ok => setTimeout(ok, 1100));
+  } catch(e){}
+}
+
+/* ---------- arranque ---------- */
+async function abrirApp(){ vista("v-app"); ir(actual); pintar(); await cargar(); }
+async function arrancar(){
+  const e = leerEnlace(); if (e && guardarCfg(e)) { sesion = null; clave = null; LS.quitar("g_sesion"); }
+  if (!cfg) { vista("v-config"); return; }
+  if (!sesion || !sesion.clave){ vista("v-login"); return; }
+  try { clave = await importar(b64(sesion.clave)); } catch(err){ vista("v-login"); return; }
+  const g = LS.leer("g_ultimo"); if (g) { try { datos = await descifrar(g); } catch(_){} }
+  await abrirApp();
+}
+$("b-cfg").onclick = () => { if (guardarCfg({u: $("c-u").value.trim().replace(/\/+$/,""), k: $("c-k").value.trim(), c: $("c-c").value.trim()})) { avisar(""); vista("v-login"); } };
+$("b-pegar").onclick = () => { const e = leerEnlace($("c-e").value.trim()); if (!e) { avisar("Ese enlace no es válido: cópialo entero desde Guardian en el PC.", true); return; }
+  if (guardarCfg(e)) { avisar(""); vista("v-login"); } };
+$("b-entrar").onclick = entrar;
+$("b-menu").onclick = abrirPanel;
+$("b-cerrar-panel").onclick = cerrarPanel;
+$("velo").onclick = cerrarPanel;
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") cerrarPanel(); });
+$("nav").onclick = ev => { const b = ev.target.closest("button"); if (b) ir(b.dataset.t); };
+setInterval(() => { if (!document.hidden && !$("v-app").hidden) cargar(); }, 20000);
+setInterval(pintarCabecera, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("v-app").hidden) cargar(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { if (pomoRevisar()) pintarEstudio(); else if (POMO.leer()) { pomoTic(); const p = POMO.leer(); pomoReloj(p); } } });
+if (POMO.leer()) { if (!pomoRevisar()) pomoTic(); }
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+arrancar();
+</script>
+</body>
+</html>
